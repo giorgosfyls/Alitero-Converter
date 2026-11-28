@@ -3,7 +3,8 @@
    ---------------------------------------------------------------------
    Combines several PDF files into one, entirely in the browser.
    The heavy lifting is done by the open-source "pdf-lib" library
-   (lib/vendor/pdf-lib.min.js, MIT licence), which must be loaded first.
+   (lib/vendor/pdf-lib.min.js, MIT licence) through lib/pdf-open.js;
+   both must be loaded first.
 
    Public API  (window.Alitero.PdfMerge)
      MAX_FILES              most files accepted at once
@@ -43,42 +44,14 @@
     return '';
   }
 
-  /** Makes sure the pdf-lib library is available. */
-  function lib() {
-    if (!window.PDFLib) throw new Error('The PDF library could not be loaded. Please reload the page.');
-    return window.PDFLib;
-  }
-
-  /**
-   * Opens a PDF and turns pdf-lib's technical errors into short,
-   * friendly messages.
-   */
-  async function openPdf(file) {
-    var bytes = await file.arrayBuffer();
-    var doc;
-    try {
-      doc = await lib().PDFDocument.load(bytes);
-    } catch (error) {
-      // pdf-lib reports locked files with a message that mentions "encrypted".
-      if (error && /encrypted/i.test(error.message || '')) {
-        throw new Error('This PDF is password-protected. Remove the password first.');
-      }
-      throw new Error('This PDF is damaged or not a valid PDF.');
-    }
-    // pdf-lib is forgiving and may "open" a broken file as an empty or
-    // half-built document, where reading the pages fails or finds none.
-    var pageCount = 0;
-    try { pageCount = doc.getPageCount(); } catch (error) { pageCount = 0; }
-    if (pageCount === 0) throw new Error('This PDF is damaged or has no pages.');
-    return doc;
-  }
+  var PdfOpen = Alitero.PdfOpen; // shared loader (lib/pdf-open.js)
 
   /**
    * Reads a PDF just to learn how many pages it has (and to be sure
    * it can be merged later).
    */
   async function inspect(file) {
-    var doc = await openPdf(file);
+    var doc = await PdfOpen.open(file);
     return { pageCount: doc.getPageCount() };
   }
 
@@ -89,12 +62,12 @@
   async function merge(files, onProgress) {
     if (!files.length) throw new Error('Add at least one PDF.');
 
-    var out = await lib().PDFDocument.create();
+    var out = await PdfOpen.lib().PDFDocument.create();
     out.setProducer('Alitero.org');
     out.setCreator('Alitero.org');
 
     for (var i = 0; i < files.length; i++) {
-      var source = await openPdf(files[i]);
+      var source = await PdfOpen.open(files[i]);
       var pages = await out.copyPages(source, source.getPageIndices());
       pages.forEach(function (page) { out.addPage(page); });
       if (onProgress) onProgress(i + 1, files.length);

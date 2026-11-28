@@ -3,12 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact — Alitero.org</title>
-  <meta name="description" content="Contact the Alitero.org team. Send us your questions, feedback or tool suggestions.">
+  <title>Contact — Alitero</title>
+  <meta name="description" content="Contact the Alitero team. Send us your questions, feedback or tool suggestions.">
+  <!-- Social sharing (add a canonical link here once the custom domain is live) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alitero">
+  <meta property="og:title" content="Contact — Alitero">
+  <meta property="og:description" content="Contact the Alitero team. Send us your questions, feedback or tool suggestions.">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact — Alitero">
+  <meta name="twitter:description" content="Contact the Alitero team. Send us your questions, feedback or tool suggestions.">
+  <meta name="twitter:image" content="assets/img/og-image.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#2f7df6">
+
+  <link rel="stylesheet" href="assets/css/fonts.css">   <!-- Roboto Flex, hosted with the site -->
 
   <script src="assets/js/core/theme-init.js"></script>
 
@@ -74,15 +89,16 @@
           <button type="submit" class="btn btn-primary btn-lg submit-button" id="submit-button">
             Send message <span data-icon="arrow-right"></span>
           </button>
+          <p class="form-hint" id="send-hint"><span data-icon="arrow-right"></span> This opens your email app with the message ready to send.</p>
 
           <!-- Shown after sending -->
           <div class="success-panel" id="success-panel" role="status" hidden>
             <span class="success-icon" data-icon="check"></span>
             <p>
-              <strong>Almost done!</strong>
-              Your email app should open with the message ready to send.
+              <strong id="success-title">Almost done!</strong>
+              <span id="success-text">Your email app should open with the message ready to send.
               If nothing opened, <a id="fallback-link" href="#">click here</a>
-              or write to us at <span id="fallback-email"></span>.
+              or write to us at <span id="fallback-email"></span>.</span>
             </p>
           </div>
         </form>

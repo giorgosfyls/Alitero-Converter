@@ -53,18 +53,6 @@
   }
 
   /* -------------------------------------------------------------------
-     Announcement bar (very top of the page)
-     ------------------------------------------------------------------- */
-  function renderAnnouncement() {
-    return '' +
-      '<div class="announce">' +
-        '<span class="announce-inner">' + icon('sparkles') +
-          '<span>New: <strong>Merge PDF</strong> and the <strong>Image Converter</strong> are live. More tools are on the way!</span>' +
-        '</span>' +
-      '</div>';
-  }
-
-  /* -------------------------------------------------------------------
      Header: logo, desktop dropdown menus, search / theme / menu buttons
      ------------------------------------------------------------------- */
   function renderDesktopNav() {
@@ -128,10 +116,10 @@
       '<header class="site-header" id="site-header-bar">' +
         '<div class="container header-inner">' +
 
-          '<a class="brand" href="index.html" aria-label="Alitero.org home">' +
-            '<span class="brand-mark" aria-hidden="true">A</span>' +
+          '<a class="brand" href="index.html" aria-label="Alitero home">' +
+            '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round"><circle cx="21.5" cy="25" r="9.6"/><path d="M35 11.5v27"/></svg></span>' +
             '<span class="brand-text">' +
-              '<span class="brand-name">Alitero<span class="brand-tld">.org</span></span>' +
+              '<span class="brand-name">Alitero</span>' +
               '<span class="brand-tagline">All-in-one converter</span>' +
             '</span>' +
           '</a>' +
@@ -191,9 +179,9 @@
         '<div class="container">' +
           '<div class="footer-grid">' +
             '<div class="footer-brand">' +
-              '<a class="brand" href="index.html" aria-label="Alitero.org home">' +
-                '<span class="brand-mark brand-mark-sm" aria-hidden="true">A</span>' +
-                '<span class="brand-name">Alitero<span class="brand-tld">.org</span></span>' +
+              '<a class="brand" href="index.html" aria-label="Alitero home">' +
+                '<span class="brand-mark brand-mark-sm" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round"><circle cx="21.5" cy="25" r="9.6"/><path d="M35 11.5v27"/></svg></span>' +
+                '<span class="brand-name">Alitero</span>' +
               '</a>' +
               '<p>The all-in-one online converter for PDF documents, images, video, audio and developer tools. ' +
               'Files are processed on your own device.</p>' +
@@ -201,9 +189,9 @@
             columnsHtml +
           '</div>' +
           '<div class="footer-bottom">' +
-            '<p>&copy; ' + new Date().getFullYear() + ' Alitero.org. All rights reserved.</p>' +
+            '<p>&copy; ' + new Date().getFullYear() + ' Alitero. All rights reserved.</p>' +
             '<div class="footer-legal">' +
-              '<a href="#">Terms of use</a><a href="#">Privacy policy</a><a href="contact.html">Contact</a>' +
+              '<a href="#">Terms of use</a><a href="index.html#privacy">Privacy policy</a><a href="contact.html">Contact</a>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -232,7 +220,7 @@
      Mount everything into the page
      ------------------------------------------------------------------- */
   var headerSlot = document.getElementById('site-header');
-  if (headerSlot) headerSlot.innerHTML = renderAnnouncement() + renderHeader();
+  if (headerSlot) headerSlot.innerHTML = renderHeader();
 
   var footerSlot = document.getElementById('site-footer');
   if (footerSlot) footerSlot.innerHTML = renderFooter();

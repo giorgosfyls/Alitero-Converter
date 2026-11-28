@@ -1,0 +1,53 @@
+/* =====================================================================
+   zip-tool.css — Styles for zip-tool.html only
+   ---------------------------------------------------------------------
+   Adds to tool.css: the Create / Extract tiles and a few small bits.
+   ===================================================================== */
+
+/* Create / Extract tiles (look comes from .format-option in tool.css) */
+.zip-modes {
+  margin-bottom: 1.25rem;
+}
+
+.mode-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+
+.zip-choose-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+}
+
+.zip-tip {
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.order-hint {
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* A small coloured badge for the type of file inside a row */
+.zip-badge {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--brand);
+  background: var(--brand-soft);
+  border-radius: 8px;
+}
+
+.zip-row {
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+}

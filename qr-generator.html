@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Generator — Links, Text, Wi-Fi | Alitero</title>
+  <meta name="description" content="Create QR codes for links, text, Wi-Fi, email and phone numbers. Download as PNG or SVG. Free, and everything is made in your browser.">
+  <!-- Social sharing (add a canonical link here once the custom domain is live) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alitero">
+  <meta property="og:title" content="QR Code Generator — Links, Text, Wi-Fi | Alitero">
+  <meta property="og:description" content="Create QR codes for links, text, Wi-Fi, email and phone numbers. Download as PNG or SVG. Free, and everything is made in your browser.">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QR Code Generator — Links, Text, Wi-Fi | Alitero">
+  <meta name="twitter:description" content="Create QR codes for links, text, Wi-Fi, email and phone numbers. Download as PNG or SVG. Free, and everything is made in your browser.">
+  <meta name="twitter:image" content="assets/img/og-image.png">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#2f7df6">
+
+  <link rel="stylesheet" href="assets/css/fonts.css">   <!-- Roboto Flex, hosted with the site -->
+
+  <script src="assets/js/core/theme-init.js"></script>
+
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/tool.css">        <!-- tool pages: drop zone, file list, settings -->
+  <link rel="stylesheet" href="assets/css/qr.css">   <!-- this tool: two-column layout -->
+</head>
+<!-- data-tool tells layout.js which category to highlight in the menu -->
+<body data-page="tool" data-tool="qr-generator">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div id="site-header"></div>
+
+  <main id="main" class="tool-page">
+    <div class="container tool-container">
+
+      <!-- Breadcrumb: Home › Image Tools › Image Converter -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html"><span data-icon="home"></span> Home</a>
+        <span class="breadcrumb-sep" data-icon="chevron-right"></span>
+        <a href="index.html?category=dev#tools">Developer Tools</a>
+        <span class="breadcrumb-sep" data-icon="chevron-right"></span>
+        <span class="breadcrumb-current" aria-current="page">QR Code Generator</span>
+      </nav>
+
+      <!-- Tool title card -->
+      <header class="tool-hero">
+        <div class="tool-hero-icon tone-slate" data-icon="qr"></div>
+        <h1 class="tool-hero-title">QR Code Generator</h1>
+        <p class="tool-hero-lead">
+          Make a QR code for a link, text, Wi-Fi network, email or phone number. Download it as PNG or SVG.
+        </p>
+      </header>
+
+      <section class="workspace" aria-label="QR code generator">
+        <div class="qr-layout">
+
+          <!-- ===== Left: what to put in the code, and how it looks ===== -->
+          <div class="qr-controls">
+
+            <div class="field">
+              <span class="field-label" id="type-label">What is it for?</span>
+              <div class="type-group" id="type-group" role="radiogroup" aria-labelledby="type-label"></div>
+            </div>
+
+            <!-- One panel per content type; the page script shows the active one -->
+            <div class="qr-panel" data-panel="link">
+              <label class="field-label" for="in-link">Web address</label>
+              <input class="text-input" type="text" id="in-link" placeholder="e.g. alitero.org" autocomplete="off" spellcheck="false" inputmode="url">
+              <p class="field-hint">https:// is added for you if you leave it out.</p>
+            </div>
+
+            <div class="qr-panel" data-panel="text" hidden>
+              <label class="field-label" for="in-text">Your text <strong id="text-count">0 / 1000</strong></label>
+              <textarea class="text-input" id="in-text" maxlength="1000" placeholder="Type anything…"></textarea>
+            </div>
+
+            <div class="qr-panel" data-panel="wifi" hidden>
+              <div class="field">
+                <label class="field-label" for="in-ssid">Network name (SSID)</label>
+                <input class="text-input" type="text" id="in-ssid" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="field">
+                <label class="field-label" for="in-security">Security</label>
+                <select class="text-input" id="in-security">
+                  <option value="WPA">WPA / WPA2 / WPA3</option>
+                  <option value="WEP">WEP</option>
+                  <option value="nopass">No password</option>
+                </select>
+              </div>
+              <div class="field" id="wifi-password-field">
+                <label class="field-label" for="in-password">Password</label>
+                <input class="text-input" type="text" id="in-password" autocomplete="off" spellcheck="false">
+              </div>
+              <label class="check-row">
+                <input type="checkbox" id="in-hidden"> <span>This is a hidden network</span>
+              </label>
+            </div>
+
+            <div class="qr-panel" data-panel="email" hidden>
+              <div class="field">
+                <label class="field-label" for="in-address">Email address</label>
+                <input class="text-input" type="email" id="in-address" placeholder="e.g. name@example.com" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="field">
+                <label class="field-label" for="in-subject">Subject (optional)</label>
+                <input class="text-input" type="text" id="in-subject" autocomplete="off">
+              </div>
+              <div class="field">
+                <label class="field-label" for="in-body">Message (optional)</label>
+                <textarea class="text-input" id="in-body" maxlength="500"></textarea>
+              </div>
+            </div>
+
+            <div class="qr-panel" data-panel="phone" hidden>
+              <label class="field-label" for="in-number">Phone number</label>
+              <input class="text-input" type="tel" id="in-number" placeholder="e.g. +30 210 1234567" autocomplete="off" inputmode="tel">
+              <p class="field-hint">Scanning the code offers to call this number.</p>
+            </div>
+
+            <!-- Appearance -->
+            <div class="settings">
+              <h2 class="section-title">Appearance</h2>
+
+              <div class="settings-row">
+                <div class="field">
+                  <label class="field-label" for="in-fg">Code colour</label>
+                  <div class="color-row"><input type="color" id="in-fg" class="color-input" value="#000000"></div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="in-bg">Background colour</label>
+                  <div class="color-row"><input type="color" id="in-bg" class="color-input" value="#ffffff"></div>
+                </div>
+              </div>
+
+              <div class="settings-row">
+                <div class="field">
+                  <label class="field-label" for="in-size">Image size</label>
+                  <select class="text-input" id="in-size">
+                    <option value="256">256 px (small)</option>
+                    <option value="512" selected>512 px (medium)</option>
+                    <option value="1024">1024 px (large)</option>
+                    <option value="2048">2048 px (print)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="in-margin">White border <strong id="margin-value">4</strong></label>
+                  <input type="range" id="in-margin" class="range" min="0" max="10" step="1" value="4">
+                  <p class="field-hint">Scanners need an empty border. 4 is the standard.</p>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="field-label" id="level-label">Error correction</span>
+                <div class="level-group" id="level-group" role="radiogroup" aria-labelledby="level-label"></div>
+                <p class="field-hint">Higher levels still scan when the code is dirty or partly covered, but make it denser.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== Right: live preview and downloads ===== -->
+          <aside class="qr-preview" aria-live="polite">
+            <div class="qr-frame" id="qr-frame">
+              <canvas id="qr-canvas" width="0" height="0" hidden></canvas>
+              <p class="qr-empty" id="qr-empty">
+                <span data-icon="qr"></span>
+                Your QR code appears here as soon as you type.
+              </p>
+            </div>
+            <p class="qr-info" id="qr-info"></p>
+            <p class="field-error" id="qr-error" role="alert" hidden></p>
+            <p class="qr-warning" id="qr-warning" hidden></p>
+
+            <div class="qr-actions">
+              <button type="button" class="btn btn-primary" id="download-png" disabled><span data-icon="download"></span> Download PNG</button>
+              <button type="button" class="btn btn-secondary" id="download-svg" disabled><span data-icon="download"></span> Download SVG</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <p class="privacy-note"><span data-icon="shield"></span> Your QR code is made inside your browser. What you type is never sent anywhere.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- Shared scripts (same on every page) -->
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/tools-data.js"></script>
+  <script src="assets/js/core/icons.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/core/theme.js"></script>
+  <script src="assets/js/core/nav.js"></script>
+  <script src="assets/js/core/search-modal.js"></script>
+
+  <!-- Scripts for this tool only -->
+  <script src="assets/js/lib/vendor/qrcode-generator.js"></script>      <!-- third-party QR library (MIT) -->
+  <script src="assets/js/converters/qr-code.js"></script>               <!-- the QR engine -->
+  <script src="assets/js/pages/qr-page.js"></script>                    <!-- this page's fields and buttons -->
+</body>
+</html>

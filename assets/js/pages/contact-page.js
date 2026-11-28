@@ -93,26 +93,56 @@
     if (!email || !isValidEmail(email)) return setError('Please enter a valid email address.', els.email);
     if (message.length < 10) return setError('Please write a message of at least 10 characters.', els.message);
 
-    // 2) Build the email and open the visitor's email app.
     var subjectText = els.subject.options[els.subject.selectedIndex].text;
-    var mailSubject = '[Alitero.org] ' + subjectText + ' from ' + name;
+    var mailSubject = '[Alitero] ' + subjectText + ' from ' + name;
     var mailBody = 'Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message;
     var mailto = 'mailto:' + CONFIG.contactEmail +
       '?subject=' + encodeURIComponent(mailSubject) +
       '&body=' + encodeURIComponent(mailBody);
 
-    window.location.href = mailto;
+    // 2a) A form service is configured (Formspree, Getform ...): send in the
+    //     background, so visitors never need an email app.
+    if (CONFIG.formEndpoint) {
+      var button = $('submit-button');
+      button.disabled = true;
+      fetch(CONFIG.formEndpoint, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name, email: email, _subject: mailSubject, message: message })
+      }).then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        $('success-title').textContent = 'Message sent!';
+        $('success-text').textContent = 'Thank you. We will reply to ' + email + ' soon.';
+        finish();
+      }).catch(function () {
+        // Network or service problem: fall back to the email app.
+        openEmailApp(mailto);
+      }).then(function () { button.disabled = false; });
+      return;
+    }
 
-    // 3) Explain what happened, with a fallback if no email app opened.
+    // 2b) No form service: open the visitor's email app.
+    openEmailApp(mailto);
+  });
+
+  /** Opens the email app and shows the "if nothing opened" fallback. */
+  function openEmailApp(mailto) {
+    window.location.href = mailto;
     els.fallbackLink.href = mailto;
     els.fallbackEmail.textContent = CONFIG.contactEmail;
+    finish();
+  }
+
+  /** Shows the success panel and empties the form for the next message. */
+  function finish() {
     els.success.hidden = false;
     els.success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-    // Empty the form for the next message.
     els.form.reset();
     els.count.textContent = '0 / ' + MAX_MESSAGE;
-  });
+  }
+
+  // If a form service is configured, the "opens your email app" hint is not true.
+  if (CONFIG.formEndpoint) $('send-hint').hidden = true;
 
   els.count.textContent = '0 / ' + MAX_MESSAGE;
 })();

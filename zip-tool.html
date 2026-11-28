@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZIP Creator & Extractor | Alitero</title>
+  <meta name="description" content="Create ZIP files or open and extract existing ZIP archives, right in your browser. Free, and your files never leave your device.">
+  <!-- Social sharing (add a canonical link here once the custom domain is live) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alitero">
+  <meta property="og:title" content="ZIP Creator & Extractor | Alitero">
+  <meta property="og:description" content="Create ZIP files or open and extract existing ZIP archives, right in your browser. Free, and your files never leave your device.">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ZIP Creator & Extractor | Alitero">
+  <meta name="twitter:description" content="Create ZIP files or open and extract existing ZIP archives, right in your browser. Free, and your files never leave your device.">
+  <meta name="twitter:image" content="assets/img/og-image.png">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#2f7df6">
+
+  <link rel="stylesheet" href="assets/css/fonts.css">   <!-- Roboto Flex, hosted with the site -->
+
+  <script src="assets/js/core/theme-init.js"></script>
+
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/tool.css">        <!-- tool pages: drop zone, file list, settings -->
+  <link rel="stylesheet" href="assets/css/zip-tool.css">   <!-- this tool: mode tiles and lists -->
+</head>
+<!-- data-tool tells layout.js which category to highlight in the menu -->
+<body data-page="tool" data-tool="zip-extractor">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div id="site-header"></div>
+
+  <main id="main" class="tool-page">
+    <div class="container tool-container">
+
+      <!-- Breadcrumb: Home › Image Tools › Image Converter -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html"><span data-icon="home"></span> Home</a>
+        <span class="breadcrumb-sep" data-icon="chevron-right"></span>
+        <a href="index.html?category=archive#tools">Archives &amp; Ebooks</a>
+        <span class="breadcrumb-sep" data-icon="chevron-right"></span>
+        <span class="breadcrumb-current" aria-current="page">ZIP Creator &amp; Extractor</span>
+      </nav>
+
+      <!-- Tool title card -->
+      <header class="tool-hero">
+        <div class="tool-hero-icon tone-indigo" data-icon="archive"></div>
+        <h1 class="tool-hero-title">ZIP Creator &amp; Extractor</h1>
+        <p class="tool-hero-lead">
+          Pack files into a ZIP, or open a ZIP and take out the files you need.
+        </p>
+      </header>
+
+      <!-- Messages about skipped files or problems (filled in by the page script) -->
+      <div class="notice" id="notice" role="alert" hidden></div>
+
+      <section class="workspace" id="workspace" aria-label="ZIP workspace">
+
+        <div class="field zip-modes">
+          <div class="mode-group" id="mode-group" role="radiogroup" aria-label="What do you want to do?"></div>
+        </div>
+
+        <!-- =================== CREATE =================== -->
+        <div id="pane-create">
+
+          <div id="create-upload">
+            <div class="dropzone" id="create-drop" tabindex="0" role="button"
+                 aria-label="Add files: drag and drop, or press Enter to choose files">
+              <span class="dropzone-icon" data-icon="upload-cloud"></span>
+              <p class="dropzone-title">Drag the files you want to zip</p>
+              <p class="dropzone-sub">or choose them from your device</p>
+              <div class="zip-choose-row">
+                <button type="button" class="btn btn-primary btn-lg" id="create-choose-files"><span data-icon="folder-open"></span> Choose files</button>
+                <button type="button" class="btn btn-secondary btn-lg" id="create-choose-folder"><span data-icon="folder-open"></span> Choose a folder</button>
+              </div>
+              <p class="dropzone-hint">Up to 500 files &nbsp;|&nbsp; 300 MB in total</p>
+            </div>
+          </div>
+
+          <input type="file" id="create-files-input" multiple hidden>
+          <input type="file" id="create-folder-input" webkitdirectory hidden>
+
+          <div id="create-ready" hidden>
+            <div class="list-head">
+              <h2 class="section-title">Files to zip <span class="count-pill" id="create-count">0 files</span></h2>
+              <div class="list-head-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="create-add-files"><span data-icon="plus"></span> Add files</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="create-add-folder"><span data-icon="folder-open"></span> Add folder</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="create-clear"><span data-icon="trash"></span> Clear all</button>
+              </div>
+            </div>
+
+            <ul class="file-list" id="create-list"></ul>
+
+            <div class="settings">
+              <h2 class="section-title">ZIP settings</h2>
+              <div class="settings-row">
+                <div class="field">
+                  <label class="field-label" for="zip-name">File name</label>
+                  <input class="text-input" type="text" id="zip-name" value="archive" maxlength="80" autocomplete="off" spellcheck="false">
+                  <p class="field-hint">.zip is added automatically.</p>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="zip-level">Compression</label>
+                  <select class="text-input" id="zip-level">
+                    <option value="6" selected>Normal (recommended)</option>
+                    <option value="9">Smallest file (slower)</option>
+                    <option value="0">None (fastest)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <p class="progress-text" id="create-status" aria-live="polite"></p>
+
+            <div class="action-row">
+              <button type="button" class="btn btn-primary btn-lg" id="create-button" disabled>
+                <span data-icon="archive"></span>
+                <span class="btn-label">Create ZIP</span>
+              </button>
+            </div>
+
+            <div class="results-bar" id="create-results" hidden>
+              <span class="results-icon" data-icon="check"></span>
+              <div class="results-summary" id="create-summary"></div>
+              <button type="button" class="btn btn-success" id="create-download"><span data-icon="download"></span> Download ZIP</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================== EXTRACT =================== -->
+        <div id="pane-extract" hidden>
+
+          <div id="extract-upload">
+            <div class="dropzone" id="extract-drop" tabindex="0" role="button"
+                 aria-label="Add a ZIP file: drag and drop, or press Enter to choose a file">
+              <span class="dropzone-icon" data-icon="upload-cloud"></span>
+              <p class="dropzone-title">Drag your ZIP file here</p>
+              <p class="dropzone-sub">or choose it from your device</p>
+              <button type="button" class="btn btn-primary btn-lg" id="extract-choose"><span data-icon="folder-open"></span> Choose a ZIP</button>
+              <p class="dropzone-hint">ZIP only &nbsp;|&nbsp; up to 500 MB</p>
+            </div>
+          </div>
+
+          <input type="file" id="extract-input" accept=".zip,application/zip,application/x-zip-compressed" hidden>
+
+          <div id="extract-ready" hidden>
+            <div class="list-head">
+              <h2 class="section-title">Inside the ZIP <span class="count-pill" id="extract-count">0 files</span></h2>
+              <div class="list-head-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="extract-clear"><span data-icon="trash"></span> Choose another</button>
+              </div>
+            </div>
+            <p class="order-hint" id="extract-meta"></p>
+
+            <ul class="file-list" id="extract-list"></ul>
+
+            <div class="action-row">
+              <button type="button" class="btn btn-primary btn-lg" id="extract-all">
+                <span data-icon="download"></span>
+                <span class="btn-label">Download all files</span>
+              </button>
+            </div>
+            <p class="field-hint zip-tip">Your browser may ask permission to download several files at once.</p>
+          </div>
+        </div>
+      </section>
+
+      <p class="privacy-note"><span data-icon="shield"></span> Archives are created and opened inside your browser. Nothing is uploaded to a server.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- Shared scripts (same on every page) -->
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/tools-data.js"></script>
+  <script src="assets/js/core/icons.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/core/theme.js"></script>
+  <script src="assets/js/core/nav.js"></script>
+  <script src="assets/js/core/search-modal.js"></script>
+
+  <!-- Scripts for this tool only -->
+  <script src="assets/js/lib/vendor/fflate.js"></script>                <!-- third-party ZIP library (MIT) -->
+  <script src="assets/js/converters/zip-tool.js"></script>              <!-- the ZIP engine -->
+  <script src="assets/js/pages/zip-tool-page.js"></script>              <!-- this page's modes, lists and buttons -->
+</body>
+</html>

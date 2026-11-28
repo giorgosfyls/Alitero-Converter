@@ -16,31 +16,41 @@
    1. Light theme (default)
    --------------------------------------------------------------------- */
 :root {
-  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font: 'Roboto Flex', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
-  /* Surfaces */
-  --bg: #f8fafc;              /* page background */
-  --bg-alt: #f1f5f9;          /* subtle panels, hover backgrounds */
-  --surface: #ffffff;         /* cards, header, dropdowns */
-  --header-bg: rgba(255, 255, 255, 0.92);
+  /* Surfaces: a very light sky-blue tint instead of plain grey */
+  --bg: #e7eaef;              /* page background */
+  --bg-alt: #dce1e8;          /* subtle panels, hover backgrounds */
+  --surface: #f3f5f8;         /* cards, header, dropdowns */
+  --header-bg: rgba(231,234,239,0.9);
 
   /* Text */
-  --text: #334155;            /* normal text */
-  --heading: #0f172a;         /* titles */
-  --muted: #64748b;           /* secondary text */
-  --faint: #94a3b8;           /* hints, placeholders */
+  --text: #283140;            /* normal text */
+  --heading: #0d141f;         /* titles */
+  --muted: #465164;           /* secondary text */
+  --faint: #586377;           /* hints, placeholders (4.5:1 on white) */
 
   /* Lines */
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --border: #ccd3dd;
+  --border-strong: #b3bdcb;
 
-  /* Brand (rose / red) */
-  --brand: #e11d48;           /* text and icons in the brand colour */
-  --brand-solid: #e11d48;     /* button backgrounds */
-  --brand-hover: #be123c;
-  --brand-soft: #fff1f2;      /* light tinted backgrounds */
-  --brand-border: #fecdd3;
+  /* Brand: translucent "glass" blue */
+  --brand: #1b46b8;           /* text and icons in the brand colour */
+  --brand-solid: #1f4cc2;     /* button backgrounds */
+  --brand-hover: #173b9a;
+  --brand-soft: rgba(27, 70, 184, 0.09);      /* light tinted backgrounds */
+  --brand-border: rgba(27, 70, 184, 0.30);
   --on-brand: #ffffff;        /* text on top of --brand-solid */
+  --brand-grad: linear-gradient(#1f4cc2, #1f4cc2);
+  --brand-grad-hover: linear-gradient(#173b9a, #173b9a);
+  --brand-glow: 27 70 184;   /* RGB of the glow behind brand buttons */
+  --accent: #0e9aa7;          /* teal accent (2026 "transformative teal") */
+  /* Deep crimson partner colour (2026 "divine damson" burgundy family) */
+  --crimson: #8a1232;
+  --crimson-solid: #780f2b;
+  --crimson-soft: rgba(138, 18, 50, 0.09);
+  --crimson-border: rgba(138, 18, 50, 0.30);
+  --duo-grad: linear-gradient(#8a1232, #8a1232);   /* blue -> deep crimson */
 
   /* Status colours */
   --success: #059669;
@@ -59,7 +69,17 @@
   --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.18);
   --shadow-lg: 0 24px 60px -20px rgba(15, 23, 42, 0.3);
 
-  --header-h: 72px;
+  /* Glass: translucent surfaces that let the page glow show through */
+  --glass: rgba(243, 245, 248, 0.8);
+  --glass-strong: rgba(243, 245, 248, 0.95);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-edge: rgba(27, 70, 184, 0.14);
+  --glass-blur: blur(16px) saturate(160%);
+  /* Soft blue light behind the whole page (what the glass blurs) */
+  --page-glow: none;   /* no background lights: flat, calm page */
+
+  --header-h: 3.75rem;
+  --footer-bg: #c9d0db;       /* darker band for the footer */
   --on-tone: #ffffff;         /* icon colour on a filled tone box */
 }
 
@@ -70,24 +90,35 @@
 :root[data-theme="dark"] {
   color-scheme: dark;         /* dark scrollbars and native form controls */
 
-  --bg: #0a0f1d;
-  --bg-alt: #0f1729;
-  --surface: #111a2e;
-  --header-bg: rgba(10, 15, 29, 0.9);
+  /* Deep midnight blue */
+  --bg: #02050c;
+  --bg-alt: #070d1b;
+  --surface: #09111f;
+  --header-bg: rgba(2, 5, 12, 0.9);
+  --footer-bg: #000206;
 
-  --text: #cbd5e1;
-  --heading: #f8fafc;
-  --muted: #94a3b8;
-  --faint: #64748b;
+  --text: #cfdcf2;
+  --heading: #f6faff;
+  --muted: #a3b6d6;
+  --faint: #8ea3c7;
 
-  --border: #1e2a45;
-  --border-strong: #2c3b5e;
+  --border: #17233f;
+  --border-strong: #26386a;
 
-  --brand: #fb7185;
-  --brand-solid: #e11d48;
-  --brand-hover: #f43f5e;
-  --brand-soft: rgba(225, 29, 72, 0.14);
-  --brand-border: rgba(251, 113, 133, 0.32);
+  --brand: #6fa4ee;
+  --brand-solid: #2552b8;
+  --brand-hover: #5b93e6;
+  --brand-soft: rgba(70, 130, 230, 0.13);
+  --brand-border: rgba(111, 164, 238, 0.36);
+  --brand-grad: linear-gradient(#2552b8, #2552b8);
+  --brand-grad-hover: linear-gradient(#1f45a0, #1f45a0);
+  --brand-glow: 37 82 184;
+  --accent: #2dd4bf;
+  --crimson: #e8738d;
+  --crimson-solid: #8f1636;
+  --crimson-soft: rgba(190, 24, 60, 0.16);
+  --crimson-border: rgba(232, 115, 141, 0.38);
+  --duo-grad: linear-gradient(#a3183e, #a3183e);
 
   --success: #34d399;
   --success-hover: #10b981;
@@ -96,11 +127,18 @@
   --danger-soft: rgba(248, 113, 113, 0.1);
   --danger-border: rgba(248, 113, 113, 0.35);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.65);
-  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow: 0 12px 34px -12px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 28px 64px -20px rgba(0, 0, 0, 0.85);
 
-  --on-tone: #0a0f1d;
+  --on-tone: #030712;
+
+  --glass: rgba(9, 17, 31, 0.85);
+  --glass-strong: rgba(9, 17, 31, 0.96);
+  --glass-border: rgba(160, 190, 240, 0.14);
+  --glass-edge: rgba(111, 164, 238, 0.14);
+  --glass-blur: blur(18px) saturate(170%);
+  --page-glow: none;
 }
 
 /* ---------------------------------------------------------------------
@@ -143,6 +181,10 @@
 }
 
 html {
+  /* Every size in the site is in rem, so changing this one number scales
+     all text, buttons and spacing together. The steps below make the whole
+     page bigger and easier to read on larger screens. */
+  font-size: 100%;                          /* 16px: phones */
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 1rem); /* anchors stop below the sticky header */
   -webkit-text-size-adjust: 100%;
@@ -155,13 +197,20 @@ body {
   flex-direction: column;
   overflow-x: clip;            /* safety net: never scroll sideways */
   font-family: var(--font);
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  font-optical-sizing: auto;
   color: var(--text);
-  background: var(--bg);
+  background: var(--page-glow) no-repeat fixed, var(--bg);
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.25s, color 0.25s;
 }
+
+/* Bigger, easier-to-read page on larger screens */
+@media (min-width: 768px)  { html { font-size: 106.25%; } }   /* 17px: tablets */
+@media (min-width: 1440px) { html { font-size: 112.5%; } }    /* 18px: laptops and desktops */
+@media (min-width: 1680px) { html { font-size: 125%; } }      /* 20px: large monitors */
+@media (min-width: 2200px) { html { font-size: 150%; } }      /* 24px: 2K / 4K screens */
 
 main {
   flex: 1;
@@ -225,13 +274,20 @@ img, svg {
 /* Centered page column */
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
 }
 
-@media (min-width: 640px) {
-  .container { padding: 0 1.5rem; }
+/* Wider screens get a wider page, so content does not sit in a narrow strip */
+@media (min-width: 1536px) {
+  .container { max-width: 1440px; }
+}
+@media (min-width: 1920px) {
+  .container { max-width: 1680px; }
+}
+@media (min-width: 2200px) {
+  .container { max-width: 2040px; }
 }
 
 /* Size of every inline icon follows the font-size of its parent */

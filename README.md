@@ -1,11 +1,11 @@
-# Alitero.org
+# Alitero
 
 **An all-in-one conversion hub that runs entirely in your browser.**
 Pick a tool, drop in your files, get the result. Nothing is uploaded, nothing is installed.
 
 ![Home page, light theme](docs/screenshots/home-light.png)
 
-> **Status:** in active development. The site is not deployed to its own domain yet. The **Image Converter** and **Merge PDF** are fully working today; the other tools are listed in the hub as "coming soon".
+> **Status:** in active development. The site is not deployed to its own domain yet. The **Image Converter**, **Merge PDF**, **Split PDF**, **QR Code Generator** and **ZIP Creator & Extractor** are fully working today; the other tools are listed in the hub as "coming soon".
 
 ---
 
@@ -17,7 +17,8 @@ Pick a tool, drop in your files, get the result. Nothing is uploaded, nothing is
 - **Zero dependencies, zero build step**: plain HTML, CSS and vanilla JavaScript. Open `index.html` and it works, even from `file://`.
 - **Data-driven**: add one object to a registry and the new tool appears in the menus, the grid, the search and the footer automatically.
 - **Light and dark theme** with no flash on load, remembered between visits.
-- **Responsive and accessible**: dropdown navigation on desktop, hamburger menu on mobile, keyboard-friendly search (`Ctrl/⌘ + K`), skip link, ARIA labels.
+- **Modern look**: violet-to-blue aurora palette, animated tool cards with a sliding call-to-action button, large readable Roboto Flex type that scales up on big screens, a custom logo and a full favicon set (SVG, ICO, Apple touch icon, web manifest).
+- **Responsive and accessible**: tested from 320 px phones to 2560 px monitors (no horizontal scroll, 40 px tap targets, 1/2/3-column tool grid, search that grows with the screen), dropdown navigation on desktop, hamburger menu on mobile, keyboard-friendly search (`Ctrl/⌘ + K`), skip link, ARIA labels.
 - **Fully commented code** with every concern in its own file.
 
 ## Screenshots
@@ -25,6 +26,10 @@ Pick a tool, drop in your files, get the result. Nothing is uploaded, nothing is
 | Image Converter | Dark theme |
 | :---: | :---: |
 | ![Image converter with finished conversions](docs/screenshots/converter.png) | ![Home page, dark theme](docs/screenshots/home-dark.png) |
+
+| Split PDF | QR Code Generator |
+| :---: | :---: |
+| ![Split PDF results](docs/screenshots/pdf-split.png) | ![QR code generator](docs/screenshots/qr-generator.png) |
 
 | Merge PDF | Mobile menu |
 | :---: | :---: |
@@ -37,6 +42,34 @@ Combine up to 30 PDFs (50 MB each, 200 MB total) into a single file, in the orde
 ```js
 const result = await Alitero.PdfMerge.merge(files, (done, total) => {});
 // result → { blob, name: 'merged.pdf', size, pageCount }
+```
+
+## Split PDF
+
+Cut one PDF (up to 100 MB) into several files or pull out only the pages you need. Three modes: **ranges** (`1-3, 5, 8-` gives one PDF per range), **extract** (chosen pages joined into one new PDF, in the order typed) and **every N pages**. Bad input gets a clear message (out of range, backwards range, unknown characters). Results can be downloaded one by one or as a ZIP.
+
+```js
+const ranges = Alitero.PdfSplit.parseRanges('1-3, 5, 8-', pageCount);
+const files = await Alitero.PdfSplit.split(file, ranges, { together: false });
+// files → [{ name, blob, size, pageCount, label }]
+```
+
+## QR Code Generator
+
+Live QR codes for **links, text, Wi-Fi networks, email and phone numbers**, with custom colours, border, four error-correction levels and sizes up to 2048 px. Download as **PNG** or as a scalable **SVG**. Text is encoded as UTF-8 (Greek, accents and emoji work), Wi-Fi special characters are escaped, and a warning appears when the colours are too similar or inverted. Built on the MIT-licensed [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), vendored locally. The output was verified by decoding the generated images with a real QR reader.
+
+```js
+const qr = Alitero.QrCode.create('https://alitero.org', 'M');
+const svg = Alitero.QrCode.toSvg(qr, { size: 512, margin: 4, fg: '#000', bg: '#fff' });
+```
+
+## ZIP Creator & Extractor
+
+One page, two modes. **Create:** add files, pick a whole folder (or drag one in) and get a ZIP with the folder structure kept, duplicate names made unique (`a.txt`, `a (2).txt`), and a choice of compression (none, normal, smallest). **Extract:** open a ZIP, browse what is inside and download single files or all of them; files are unpacked one at a time on demand, so big archives stay light. Safety limits protect the browser (500 MB archive, 1 GB unpacked, 5000 entries), and password-protected archives give a clear message. Only ZIP is supported; RAR and 7Z are not. Built on the MIT-licensed [fflate](https://github.com/101arrowz/fflate), vendored locally.
+
+```js
+const { blob } = await Alitero.ZipTool.createZip([{ name: 'docs/a.txt', file }], { level: 6 });
+const zip = await Alitero.ZipTool.openZip(zipFile);   // zip.entries, zip.extract(name)
 ```
 
 ## The Image Converter
@@ -83,9 +116,11 @@ ZIP creation (store-only, with CRC-32) is a separate, dependency-free module: `A
 | Styling | Plain CSS with custom properties (design tokens, light/dark themes) |
 | Logic | Vanilla JavaScript (ES5-style IIFEs, one global namespace: `window.Alitero`) |
 | Icons | Inline SVG library (`icons.js`), no icon fonts |
-| Font | Inter via Google Fonts |
+| Font | [Roboto Flex](https://github.com/googlefonts/roboto-flex) variable font, hosted in `assets/fonts/` (no Google requests) |
 | Image processing | Canvas API, `createImageBitmap` |
 | PDF processing | [pdf-lib](https://pdf-lib.js.org/) (vendored, MIT) |
+| QR codes | [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (vendored, MIT) |
+| ZIP archives | [fflate](https://github.com/101arrowz/fflate) (vendored, MIT) |
 | Build tools | None |
 
 ## Getting started
@@ -112,15 +147,25 @@ Then visit the address printed in the terminal.
 ├── index.html               Home page: tool hub (hero, search, category tabs, grid)
 ├── image-converter.html     Image Converter tool page
 ├── pdf-merge.html           Merge PDF tool page
+├── pdf-split.html           Split PDF tool page
+├── qr-generator.html        QR Code Generator tool page
+├── zip-tool.html            ZIP Creator & Extractor tool page
 ├── contact.html             Contact form
+├── favicon.ico, site.webmanifest   Favicon and web app manifest
 ├── assets/
+│   ├── fonts/               Roboto Flex (variable, SIL OFL licence)
+│   ├── img/                 Logo and favicon images
 │   ├── css/
-│   │   ├── base.css         Design tokens, dark theme, reset
+│   │   ├── fonts.css        Roboto Flex @font-face (self-hosted)
+│   │   ├── base.css         Design tokens, dark theme, reset, type scale
 │   │   ├── layout.css       Header, dropdowns, mobile menu, footer, search modal
 │   │   ├── components.css   Buttons, cards, inputs, toasts
 │   │   ├── home.css         Home page only
 │   │   ├── tool.css         Tool pages only
 │   │   ├── pdf-merge.css    Merge PDF page only
+│   │   ├── pdf-split.css    Split PDF page only
+│   │   ├── qr.css           QR Code Generator page only
+│   │   ├── zip-tool.css     ZIP tool page only
 │   │   └── contact.css      Contact page only
 │   └── js/
 │       ├── core/            Shared by every page
@@ -135,14 +180,21 @@ Then visit the address printed in the terminal.
 │       │   └── config.js        Editable settings (contact email)
 │       ├── converters/
 │       │   ├── image-converter.js   The image conversion engine
-│       │   └── pdf-merge.js         The PDF merge engine
+│       │   ├── pdf-merge.js         The PDF merge engine
+│       │   ├── pdf-split.js         The PDF split engine
+│       │   ├── qr-code.js           The QR code engine
+│       │   └── zip-tool.js          The ZIP create / open engine
 │       ├── lib/
 │       │   ├── zip.js               Tiny ZIP writer
-│       │   └── vendor/pdf-lib.min.js    Third-party (MIT)
+│       │   ├── pdf-open.js          Shared PDF opener (friendly errors)
+│       │   └── vendor/              Third-party libraries (MIT): pdf-lib, qrcode-generator, fflate
 │       └── pages/               One script per page
 │           ├── home.js
 │           ├── image-converter-page.js
 │           ├── pdf-merge-page.js
+│           ├── pdf-split-page.js
+│           ├── qr-page.js
+│           ├── zip-tool-page.js
 │           └── contact-page.js
 └── docs/screenshots/        Images used in this README
 ```
@@ -171,11 +223,11 @@ The menus, the home grid, the search results and the footer update on their own.
 
 ## Privacy
 
-Conversions happen on your device. There are no uploads, no accounts, no analytics and no cookies. The only external request is the Inter font from Google Fonts.
+Conversions happen on your device. There are no uploads, no accounts, no analytics and no cookies. The site makes no external requests at all: the font, icons and libraries are all hosted with it.
 
 ## Contact form
 
-The site has no backend, so the contact form validates the input and opens the visitor's own email app with a pre-filled message (`mailto:`). The destination address is set in `assets/js/core/config.js`. Because there is no server, the form has no CAPTCHA; add server-side verification if you later move to a real form endpoint.
+The site has no backend, so the contact form validates the input and opens the visitor's own email app with a pre-filled message (`mailto:`). The destination address is set in `assets/js/core/config.js`. The page tells visitors that it will open their email app. To avoid that step (it is awkward on phones), set `formEndpoint` in the same file to a Formspree or Getform URL: the form then sends in the background and falls back to `mailto:` if the request fails. Because there is no server of our own, the form has no CAPTCHA; add server-side verification if you later move to a real form endpoint.
 
 ## Architecture plan
 
@@ -190,10 +242,13 @@ The front end stays static. Image tools run in the browser, as they do today. To
 - [ ] Compress and Resize Image
 - [ ] PHP backend for the server-side tools
 - [x] Merge PDF (client-side)
-- [ ] PDF tools: split, compress, PDF to Word
+- [x] Split PDF (client-side)
+- [x] QR Code Generator (PNG and SVG)
+- [ ] PDF tools: compress, PDF to Word
 - [ ] Audio and video: MP4 to MP3, video to GIF, converters
-- [ ] Developer tools: JSON to CSV, QR generator
-- [ ] Archives and ebooks: ZIP extractor, EPUB to PDF
+- [ ] Developer tools: JSON to CSV
+- [x] ZIP Creator & Extractor
+- [ ] Archives and ebooks: RAR / 7Z support, EPUB to PDF
 - [ ] Deploy to the Alitero.org domain
 
 ## Browser support

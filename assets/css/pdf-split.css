@@ -1,0 +1,52 @@
+/* =====================================================================
+   pdf-split.css — Styles for pdf-split.html only
+   ---------------------------------------------------------------------
+   Adds to tool.css:
+   1. The PDF file card
+   2. Split mode tiles
+   3. Result list
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. The PDF file card
+   --------------------------------------------------------------------- */
+.pdf-badge {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 48px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: #e11d48;
+  border-radius: 8px;
+}
+
+/* ---------------------------------------------------------------------
+   2. Split mode tiles (radio inputs shown as selectable cards)
+   --------------------------------------------------------------------- */
+.mode-group {
+  display: grid;
+  gap: 0.6rem;
+}
+
+@media (min-width: 640px) {
+  .mode-group { grid-template-columns: repeat(3, 1fr); }
+}
+
+.every-input {
+  max-width: 10rem;
+}
+
+/* ---------------------------------------------------------------------
+   3. Result list
+   --------------------------------------------------------------------- */
+.result-list {
+  margin-top: 1rem;
+}
+
+.result-list .file-item {
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+}

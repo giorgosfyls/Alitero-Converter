@@ -62,7 +62,7 @@
       keywords: 'pdf merge join combine'
     },
     {
-      id: 'split-pdf', category: 'pdf', status: 'soon',
+      id: 'split-pdf', category: 'pdf', status: 'live', url: 'pdf-split.html',
       title: 'Split PDF', tagline: 'Extract pages',
       description: 'Pull out specific pages or split a PDF into several independent files.',
       formats: 'PDF', icon: 'scissors', tone: 'amber', badge: 'PDF',
@@ -138,20 +138,20 @@
       keywords: 'json csv excel table parser data developer'
     },
     {
-      id: 'qr-generator', category: 'dev', status: 'soon',
+      id: 'qr-generator', category: 'dev', status: 'live', url: 'qr-generator.html',
       title: 'QR Code Generator', tagline: 'QR image / SVG',
       description: 'Create custom QR codes for links, text and Wi-Fi networks in high resolution.',
-      formats: 'URL, Text', icon: 'qr', tone: 'slate', badge: 'DEV',
+      formats: 'PNG, SVG', icon: 'qr', tone: 'slate', badge: 'DEV',
       keywords: 'qr code generator wifi link scan'
     },
 
     /* ===== ARCHIVES & EBOOKS ===== */
     {
-      id: 'zip-extractor', category: 'archive', status: 'soon',
-      title: 'ZIP / RAR Extractor', tagline: 'Unzip online',
-      description: 'Open and extract ZIP, RAR and 7Z archives right in the browser, with no app to install.',
-      formats: 'ZIP, RAR, 7Z', icon: 'archive', tone: 'indigo', badge: 'ZIP',
-      keywords: 'zip rar 7z extract unzip archive compress'
+      id: 'zip-extractor', category: 'archive', status: 'live', url: 'zip-tool.html',
+      title: 'ZIP Creator & Extractor', tagline: 'Zip and unzip',
+      description: 'Pack files and folders into a ZIP, or open a ZIP and extract its files, right in the browser.',
+      formats: 'ZIP', icon: 'archive', tone: 'indigo', badge: 'ZIP',
+      keywords: 'zip unzip extract compress archive create pack folder'
     },
     {
       id: 'epub-to-pdf', category: 'archive', status: 'soon',
@@ -161,6 +161,13 @@
       keywords: 'epub mobi pdf ebook book reader kindle'
     }
   ];
+
+  /* Every tool uses the colour of its CATEGORY (the same colours as the
+     menu), so icons look consistent. This overrides any per-tool "tone". */
+  Alitero.TOOLS.forEach(function (tool) {
+    var category = Alitero.CATEGORIES.filter(function (c) { return c.id === tool.category; })[0];
+    if (category) tool.tone = category.tone;
+  });
 
   /* ---------- Helper functions ---------- */
 

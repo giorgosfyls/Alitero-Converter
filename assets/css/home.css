@@ -12,7 +12,9 @@
    --------------------------------------------------------------------- */
 .hero {
   padding: 3.5rem 0 3.25rem;
-  background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 60%, var(--bg-alt) 100%);
+  position: relative;
+  overflow: hidden;
+  background: none;   /* flat: no coloured lights behind the headline */
   border-bottom: 1px solid var(--border);
 }
 
@@ -27,7 +29,7 @@
   gap: 0.5rem;
   margin-bottom: 1.5rem;
   padding: 0.4rem 0.9rem;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: var(--brand);
   background: var(--brand-soft);
@@ -47,6 +49,10 @@
 /* Wavy underline under "one place" */
 .wavy {
   color: var(--brand);
+  background: var(--brand-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   text-decoration: underline wavy var(--brand-border);
   text-decoration-thickness: 3px;
   text-underline-offset: 8px;
@@ -102,6 +108,19 @@
   color: var(--faint);
 }
 
+/* The hero search box grows with the screen */
+@media (min-width: 1280px) {
+  .hero-search { max-width: 48rem; padding: 0.6rem 0.6rem 0.6rem 1.25rem; }
+  .hero-search-input { padding: 0.8rem 0.35rem; font-size: 1.0625rem; }
+  .hero-search-icon { font-size: 1.3rem; }
+}
+@media (min-width: 1600px) {
+  .hero-search { max-width: 58rem; }
+  .hero-search-input { padding: 0.95rem 0.4rem; font-size: 1.2rem; }
+  .hero-title { font-size: 4.6rem; }
+  .hero-lead { max-width: 48rem; font-size: 1.35rem; }
+}
+
 /* Quick links to tools that work today */
 .chips {
   display: flex;
@@ -110,7 +129,7 @@
   justify-content: center;
   gap: 0.5rem;
   margin-top: 1.5rem;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 
 .chip-label {
@@ -154,7 +173,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.6rem 1rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--text);
   background: var(--surface);
@@ -176,7 +195,7 @@
 .tab-count {
   min-width: 1.4rem;
   padding: 0 0.4rem;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.4rem;
   text-align: center;
   color: var(--muted);
@@ -206,7 +225,7 @@
   gap: 1rem;
   min-height: 1.5rem;
   margin: 1.25rem 0 0.75rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
@@ -215,14 +234,21 @@
    --------------------------------------------------------------------- */
 .tools-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  grid-template-columns: 1fr;                 /* phones: one card per row */
   gap: 1.25rem;
 }
 
+@media (min-width: 640px) {                   /* tablets: two per row */
+  .tools-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+}
+
+@media (min-width: 1000px) {                  /* laptops and up: three per row */
+  .tools-grid { grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 2.2vw, 2.5rem); }
+}
+
+/* Phones and tablets: slightly tighter cards */
 @media (max-width: 639px) {
-  .tools-grid {
-    grid-template-columns: 1fr;
-  }
+  .tool-card { padding: 1.25rem; }
 }
 
 /* ---------------------------------------------------------------------
@@ -243,7 +269,7 @@
 
 .no-results p {
   margin-bottom: 0.5rem;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--muted);
 }
 
@@ -256,4 +282,197 @@
   color: var(--faint);
   background: var(--bg-alt);
   border-radius: 50%;
+}
+
+/* Touch screens: quick-link chips are easy to tap */
+@media (max-width: 1023px) {
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   5. Two groups: "Ready to use" (big) and "Coming soon" (small, quiet)
+   --------------------------------------------------------------------- */
+.group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin: 2rem 0 1.25rem;
+}
+.group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.group-sub {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+/* Pulsing green dot = "these work right now" */
+.live-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--success);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+}
+@keyframes live-pulse {
+  70%  { box-shadow: 0 0 0 0.6rem rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Featured cards: a bigger icon, title and description, plus a blue rim */
+.tools-grid.is-featured {
+  margin-bottom: 1rem;
+}
+.is-featured .tool-card {
+  padding: 1.35rem 1.5rem;
+  border-color: var(--brand-border);   /* one consistent translucent-blue rim */
+}
+.is-featured .tool-icon { width: 52px; height: 52px; font-size: 1.45rem; border-radius: 15px; }
+.is-featured .tool-card-top { margin-bottom: 0.9rem; }
+.is-featured .tool-title { font-size: 1.3rem; }
+.is-featured .tool-desc { margin-top: 0.4rem; font-size: 1rem; line-height: 1.5; }
+.is-featured .tool-cta { margin-top: 1.1rem; padding: 0.4rem 0.5rem 0.4rem 1.1rem; font-size: 1rem; }
+.is-featured .tool-cta-arrow { width: 32px; height: 32px; font-size: 1rem; }
+
+/* Compact "coming soon" cards: less space, less weight */
+.group-head.is-soon { margin-top: 3rem; }
+.group-head.is-soon .group-title { font-size: clamp(1.15rem, 1.8vw, 1.4rem); color: var(--muted); }
+.group-head.is-soon .group-sub { font-size: 0.9375rem; color: var(--faint); }
+.is-compact .tool-card { padding: 1.25rem; opacity: 0.8; }
+.is-compact .tool-card:hover { opacity: 1; }
+.is-compact .tool-card-top { margin-bottom: 0.9rem; }
+.is-compact .tool-icon { width: 46px; height: 46px; font-size: 1.3rem; border-radius: 14px; }
+.is-compact .tool-title { font-size: 1.15rem; }
+.is-compact .tool-desc { font-size: 0.9375rem; margin-top: 0.4rem; }
+.is-compact .tool-cta { margin-top: 1rem; padding: 0.45rem 1rem; font-size: 0.9375rem; }
+
+/* Live cards are 2 per row on laptops (they are bigger); 3 on very wide screens */
+@media (min-width: 1000px) {
+  .tools-grid.is-featured { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1000px) {
+  .tools-grid.is-compact { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 639px) {
+  .is-featured .tool-card { padding: 1.25rem; }
+}
+
+/* ---------------------------------------------------------------------
+   6. Privacy / how it works
+   --------------------------------------------------------------------- */
+.privacy-section { padding: 4rem 0 5rem; }
+.section-head { max-width: 46rem; margin: 0 auto 2.5rem; text-align: center; }
+.section-head h2 { margin-bottom: 0.75rem; font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; letter-spacing: -0.025em; }
+.section-head p { margin: 0; font-size: 1.125rem; color: var(--muted); }
+
+.steps {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 800px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 1.75rem; } }
+
+.glass-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-xl);
+  box-shadow: inset 0 1px 0 var(--glass-border), var(--shadow-sm);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.step { padding: 1.75rem; }
+.step h3 { margin: 1rem 0 0.4rem; font-size: 1.25rem; font-weight: 750; }
+.step p { margin: 0; color: var(--muted); }
+.step-num {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--brand-grad);
+  border-radius: 50%;
+}
+.privacy-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 2rem 0 0;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+
+/* ---------------------------------------------------------------------
+   7. Wider, smaller cards
+   Three per row from 1000px; less padding, smaller text, short height.
+   --------------------------------------------------------------------- */
+@media (min-width: 1000px) {
+  .tools-grid.is-featured { grid-template-columns: repeat(3, 1fr); }
+}
+.is-featured .tool-card { padding: 1.35rem 1.5rem; border-radius: 18px; }
+.is-featured .tool-card-top { margin-bottom: 0.9rem; }
+.is-featured .tool-icon { width: 52px; height: 52px; font-size: 1.45rem; border-radius: 16px; }
+.is-featured .tool-title { font-size: 1.3rem; }
+.is-featured .tool-desc { margin-top: 0.4rem; font-size: 1rem; line-height: 1.5; }
+.is-featured .tool-cta { margin-top: 1rem; padding: 0.4rem 0.45rem 0.4rem 1.1rem; font-size: 1rem; }
+.is-featured .tool-cta-arrow { width: 32px; height: 32px; font-size: 1rem; }
+.tools-grid { gap: 1rem; }
+@media (min-width: 1000px) { .tools-grid { gap: 1.25rem; } }
+.is-compact .tool-card { padding: 1rem 1.15rem; }
+.is-compact .tool-icon { width: 40px; height: 40px; font-size: 1.15rem; border-radius: 12px; }
+.is-compact .tool-title { font-size: 1.05rem; }
+.is-compact .tool-desc { font-size: 0.875rem; }
+.is-compact .tool-cta { margin-top: 0.75rem; padding: 0.35rem 0.9rem; font-size: 0.875rem; }
+@media (max-width: 639px) {
+  .is-featured .tool-card { padding: 1.2rem; }
+  .is-featured .tool-title { font-size: 1.25rem; }
+}
+
+/* ---------------------------------------------------------------------
+   8. Deep crimson partner colour
+   Blue stays the main colour; deep red appears as a second voice in the
+   headline, the card accents, buttons on hover and the step numbers.
+   --------------------------------------------------------------------- */
+.wavy {
+  background: var(--duo-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-decoration-color: var(--crimson-border);
+}
+.hero-badge { color: var(--crimson); background: var(--crimson-soft); border-color: var(--crimson-border); }
+.step-num { background: var(--duo-grad); }
+.privacy-note { color: var(--crimson); }
+.group-title .live-dot { background: var(--success); }
+
+/* "Open tool" button: sweeps from blue to crimson on hover */
+a.tool-card .tool-cta::before { background: var(--duo-grad); }
+a.tool-card:hover .tool-cta-arrow { color: var(--crimson); }
+/* Active tab and small counters pick up the crimson */
+.tab.is-active .tab-count { color: var(--crimson-solid); }
+.btn-link, .chip:hover { color: var(--crimson); }
+.chip:hover { background: var(--crimson-soft); border-color: var(--crimson-border); }
+
+/* Flatter headline: solid blue words, crimson wavy underline */
+.wavy {
+  background: none;
+  -webkit-text-fill-color: var(--brand);
+  color: var(--brand);
+  text-decoration-color: var(--crimson);
 }

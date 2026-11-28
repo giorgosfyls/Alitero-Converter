@@ -17,7 +17,10 @@
   var A = window.Alitero;
   var esc = A.escapeHtml;
 
-  var grid = document.getElementById('tools-grid');
+  var grid = document.getElementById('tools-grid');           // "Coming soon" cards
+  var liveGrid = document.getElementById('live-grid');        // tools that work today
+  var liveHead = document.getElementById('live-head');
+  var soonHead = document.getElementById('soon-head');
   var tabsBox = document.getElementById('category-tabs');
   var searchForm = document.getElementById('hero-search');
   var searchInput = document.getElementById('home-search');
@@ -48,7 +51,7 @@
   /* ---------- Rendering ---------- */
 
   /** One tool card. Live tools are links, upcoming ones are buttons. */
-  function cardHtml(tool) {
+  function cardHtml(tool, index) {
     var live = A.isLive(tool);
     var badgeClass = tool.badge === 'AI Tool' ? 'tool-badge is-accent' : 'tool-badge';
 
@@ -59,16 +62,15 @@
       '</span>' +
       '<span class="tool-title">' + esc(tool.title) + '</span>' +
       '<span class="tool-desc">' + esc(tool.description) + '</span>' +
-      '<span class="tool-card-foot">' +
-        (live
-          ? '<span>Open tool</span>' + A.icon('arrow-right')
-          : '<span class="tool-soon">Coming soon</span>') +
-      '</span>';
+      (live
+        ? '<span class="tool-cta"><span class="tool-cta-label">Open tool</span>' +
+            '<span class="tool-cta-arrow">' + A.icon('arrow-right') + '</span></span>'
+        : '<span class="tool-cta is-soon"><span class="tool-cta-label">Coming soon</span></span>');
 
     if (live) {
-      return '<a class="tool-card tone-' + tool.tone + '" href="' + esc(tool.url) + '">' + inner + '</a>';
+      return '<a class="tool-card tone-' + tool.tone + '" style="--i:' + index + '" href="' + esc(tool.url) + '">' + inner + '</a>';
     }
-    return '<button type="button" class="tool-card is-soon tone-' + tool.tone + '" data-soon="' + esc(tool.title) + '">' + inner + '</button>';
+    return '<button type="button" class="tool-card is-soon tone-' + tool.tone + '" style="--i:' + index + '" data-soon="' + esc(tool.title) + '">' + inner + '</button>';
   }
 
   /** Tabs: "All tools" plus one per category, each with a counter. */
@@ -106,13 +108,22 @@
     }).join('');
   }
 
-  /** Draws the grid for the current category + search text. */
+  /**
+   * Draws the grids for the current category + search text.
+   * Tools that work today go in a big "Ready to use" grid at the top;
+   * the rest go in a smaller, quieter "Coming soon" grid below it.
+   */
   function renderGrid() {
     var tools = A.searchTools(state.query, { category: state.category });
+    var liveTools = tools.filter(A.isLive);
+    var soonTools = tools.filter(function (tool) { return !A.isLive(tool); });
 
-    grid.innerHTML = tools.map(cardHtml).join('');
+    liveGrid.innerHTML = liveTools.map(cardHtml).join('');
+    grid.innerHTML = soonTools.map(function (tool, i) { return cardHtml(tool, i + liveTools.length); }).join('');
+
+    liveHead.hidden = liveGrid.hidden = liveTools.length === 0;
+    soonHead.hidden = grid.hidden = soonTools.length === 0;
     emptyState.hidden = tools.length > 0;
-    grid.hidden = tools.length === 0;
 
     if (resultCount) {
       var filtered = state.query || state.category !== 'all';

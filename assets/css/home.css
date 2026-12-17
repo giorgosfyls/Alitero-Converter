@@ -476,3 +476,43 @@ a.tool-card:hover .tool-cta-arrow { color: var(--crimson); }
   color: var(--brand);
   text-decoration-color: var(--crimson);
 }
+
+/* ---------------------------------------------------------------------
+   8. Four cards per row (live and coming soon), one row of category tabs
+   Cards: 4 on laptops and up, 2 on tablets, 1 on phones.
+   Tabs: a single row from 900px; they wrap and centre on smaller screens.
+   --------------------------------------------------------------------- */
+@media (min-width: 1000px) {
+  .tools-grid.is-featured,
+  .tools-grid.is-compact { grid-template-columns: repeat(4, 1fr); }
+
+  /* Featured cards are a little smaller now that four fit in a row */
+  .is-featured .tool-card { padding: 1.2rem 1.25rem; }
+  .is-featured .tool-icon { width: 46px; height: 46px; font-size: 1.3rem; border-radius: 14px; }
+  .is-featured .tool-title { font-size: 1.15rem; }
+  .is-featured .tool-desc { font-size: 0.9375rem; }
+  .is-featured .tool-cta { font-size: 0.9375rem; }
+}
+
+@media (min-width: 900px) {
+  .tabs { flex-wrap: nowrap; gap: 0.4rem; }
+  .tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-width: 0;
+    padding: 0.55rem 0.7rem;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+  .tab-count { flex: none; }
+}
+@media (min-width: 1200px) {
+  .tab { padding: 0.6rem 0.9rem; font-size: 0.875rem; gap: 0.5rem; }
+}
+
+/* Phones: category tabs in two columns instead of five wrapped rows */
+@media (max-width: 639px) {
+  .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+  .tab { justify-content: center; min-width: 0; padding: 0.55rem 0.5rem; font-size: 0.8125rem; }
+}

@@ -1,0 +1,497 @@
+/* =====================================================================
+   themes.css — Seasonal & holiday themes
+   Theme system by Giorgos Papadakis, for Alitero (created by Giorgos Fylakouris).
+   Used under the project LICENSE.
+   ---------------------------------------------------------------------
+   Active only while  <html data-season="...">  is set by
+   assets/js/core/themeManager.js (see that file for the date rules).
+   No attribute = default theme = this file changes nothing.
+
+   Values: christmas | easter | halloween | backtoschool | mayday
+
+   Load this file LAST in <head> so it overrides the tokens of base.css.
+   Every theme re-defines the same design tokens as base.css (light and
+   dark), so layout, buttons and the converter tools stay untouched.
+
+   Sections
+     1. Colour tokens per theme (light + dark) and icon tones
+     2. Header garlands (lights, bunting, stripes)
+     3. Santa hat on the logo (Christmas only)
+     4. Particle canvas, header button, footer greeting
+   To tweak a colour: edit the variable under that theme's heading.
+   ===================================================================== */
+
+/* =====================================================================
+   1. COLOUR TOKENS
+   ===================================================================== */
+/* ---- Christmas (Dec 20 – Jan 5) ---- */
+:root[data-season="christmas"] {
+  --bg: #eaf0ec;
+  --bg-alt: #dde7e0;
+  --surface: #f5f8f5;
+  --header-bg: #eaf0ec;
+  --footer-bg: #cddad1;
+  --text: #26332c;
+  --heading: #0c1a12;
+  --muted: #445349;
+  --faint: #55655a;
+  --border: #c8d5cc;
+  --border-strong: #adbfb3;
+  --brand: #14633a;
+  --brand-solid: #166534;
+  --brand-hover: #114d2b;
+  --brand-soft: rgba(20,99,58, 0.09);
+  --brand-border: rgba(20,99,58, 0.32);
+  --brand-grad: linear-gradient(#166534, #166534);
+  --brand-grad-hover: linear-gradient(#114d2b, #114d2b);
+  --brand-glow: 22 101 52;
+  --accent: #a16207;
+  --crimson: #b91c1c;
+  --crimson-solid: #991b1b;
+  --crimson-soft: rgba(185,28,28, 0.09);
+  --crimson-border: rgba(185,28,28, 0.32);
+  --duo-grad: linear-gradient(#b91c1c, #b91c1c);
+  --glass: rgba(245,248,245, 0.8);
+  --glass-strong: rgba(245,248,245, 0.95);
+  --glass-edge: rgba(20,99,58, 0.16);
+}
+:root[data-season="christmas"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a1711;
+  --bg-alt: #0f2018;
+  --surface: #14281e;
+  --header-bg: #0a1711;
+  --footer-bg: #060e0a;
+  --text: #e3ede6;
+  --heading: #f6fbf7;
+  --muted: #9fb5a7;
+  --faint: #8aa294;
+  --border: #1d3629;
+  --border-strong: #2f503e;
+  --brand: #4ade80;
+  --brand-solid: #15803d;
+  --brand-hover: #166534;
+  --brand-soft: rgba(74,222,128, 0.12);
+  --brand-border: rgba(74,222,128, 0.34);
+  --brand-grad: linear-gradient(#15803d, #15803d);
+  --brand-grad-hover: linear-gradient(#166534, #166534);
+  --brand-glow: 34 197 94;
+  --accent: #fbbf24;
+  --crimson: #fb7185;
+  --crimson-solid: #be123c;
+  --crimson-soft: rgba(225,29,72, 0.16);
+  --crimson-border: rgba(225,29,72, 0.38);
+  --duo-grad: linear-gradient(#be123c, #be123c);
+  --glass: rgba(20,40,30, 0.9);
+  --glass-strong: rgba(20,40,30, 0.98);
+  --glass-edge: rgba(74,222,128, 0.16);
+  --on-tone: #0a1711;
+}
+:root[data-season="christmas"] .tone-blue { --tone: 22 101 52; }
+:root[data-season="christmas"] .tone-indigo { --tone: 159 18 57; }
+:root[data-season="christmas"] .tone-purple { --tone: 161 98 7; }
+:root[data-season="christmas"] .tone-cyan { --tone: 15 118 110; }
+:root[data-season="christmas"] .tone-teal { --tone: 21 128 61; }
+:root[data-season="christmas"][data-theme="dark"] .tone-blue { --tone: 74 222 128; }
+:root[data-season="christmas"][data-theme="dark"] .tone-indigo { --tone: 251 113 133; }
+:root[data-season="christmas"][data-theme="dark"] .tone-purple { --tone: 251 191 36; }
+:root[data-season="christmas"][data-theme="dark"] .tone-cyan { --tone: 94 234 212; }
+:root[data-season="christmas"][data-theme="dark"] .tone-teal { --tone: 52 211 153; }
+
+/* ---- Easter (10 days before – 2 days after Easter Sunday) ---- */
+:root[data-season="easter"] {
+  --bg: #f3f0f9;
+  --bg-alt: #e8e3f3;
+  --surface: #faf8fd;
+  --header-bg: #f3f0f9;
+  --footer-bg: #ddd5ee;
+  --text: #2c2740;
+  --heading: #15112a;
+  --muted: #4b4566;
+  --faint: #5d5778;
+  --border: #d6cfe8;
+  --border-strong: #bfb5d8;
+  --brand: #5b32a3;
+  --brand-solid: #6d3fb5;
+  --brand-hover: #58309a;
+  --brand-soft: rgba(91,50,163, 0.09);
+  --brand-border: rgba(91,50,163, 0.32);
+  --brand-grad: linear-gradient(#6d3fb5, #6d3fb5);
+  --brand-grad-hover: linear-gradient(#58309a, #58309a);
+  --brand-glow: 109 63 181;
+  --accent: #0f766e;
+  --crimson: #be3a7a;
+  --crimson-solid: #9d2a63;
+  --crimson-soft: rgba(190,58,122, 0.09);
+  --crimson-border: rgba(190,58,122, 0.32);
+  --duo-grad: linear-gradient(#be3a7a, #be3a7a);
+  --glass: rgba(250,248,253, 0.8);
+  --glass-strong: rgba(250,248,253, 0.95);
+  --glass-edge: rgba(91,50,163, 0.16);
+}
+:root[data-season="easter"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #15111f;
+  --bg-alt: #1c1730;
+  --surface: #241d3a;
+  --header-bg: #15111f;
+  --footer-bg: #0e0b16;
+  --text: #ece8f7;
+  --heading: #faf8ff;
+  --muted: #b0a8cc;
+  --faint: #9a92b8;
+  --border: #2e2547;
+  --border-strong: #463a69;
+  --brand: #c4a8ff;
+  --brand-solid: #7c4dcc;
+  --brand-hover: #6d3fb5;
+  --brand-soft: rgba(196,168,255, 0.12);
+  --brand-border: rgba(196,168,255, 0.34);
+  --brand-grad: linear-gradient(#7c4dcc, #7c4dcc);
+  --brand-grad-hover: linear-gradient(#6d3fb5, #6d3fb5);
+  --brand-glow: 124 77 204;
+  --accent: #86efac;
+  --crimson: #f9a8d4;
+  --crimson-solid: #be3a7a;
+  --crimson-soft: rgba(249,168,212, 0.16);
+  --crimson-border: rgba(249,168,212, 0.38);
+  --duo-grad: linear-gradient(#be3a7a, #be3a7a);
+  --glass: rgba(36,29,58, 0.9);
+  --glass-strong: rgba(36,29,58, 0.98);
+  --glass-edge: rgba(196,168,255, 0.16);
+  --on-tone: #15111f;
+}
+:root[data-season="easter"] .tone-blue { --tone: 109 63 181; }
+:root[data-season="easter"] .tone-indigo { --tone: 190 58 122; }
+:root[data-season="easter"] .tone-purple { --tone: 180 118 6; }
+:root[data-season="easter"] .tone-cyan { --tone: 13 148 136; }
+:root[data-season="easter"] .tone-teal { --tone: 22 163 74; }
+:root[data-season="easter"][data-theme="dark"] .tone-blue { --tone: 196 168 255; }
+:root[data-season="easter"][data-theme="dark"] .tone-indigo { --tone: 249 168 212; }
+:root[data-season="easter"][data-theme="dark"] .tone-purple { --tone: 253 224 71; }
+:root[data-season="easter"][data-theme="dark"] .tone-cyan { --tone: 94 234 212; }
+:root[data-season="easter"][data-theme="dark"] .tone-teal { --tone: 134 239 172; }
+
+/* ---- Halloween (Oct 15 – Nov 1) ---- */
+:root[data-season="halloween"] {
+  --bg: #efe9e2;
+  --bg-alt: #e4dcd2;
+  --surface: #f7f3ee;
+  --header-bg: #efe9e2;
+  --footer-bg: #d6ccc0;
+  --text: #2d2433;
+  --heading: #150f1a;
+  --muted: #4d4155;
+  --faint: #5f5368;
+  --border: #d3c8bd;
+  --border-strong: #b9ab9c;
+  --brand: #b34700;
+  --brand-solid: #c2410c;
+  --brand-hover: #9a3412;
+  --brand-soft: rgba(179,71,0, 0.09);
+  --brand-border: rgba(179,71,0, 0.32);
+  --brand-grad: linear-gradient(#c2410c, #c2410c);
+  --brand-grad-hover: linear-gradient(#9a3412, #9a3412);
+  --brand-glow: 194 65 12;
+  --accent: #6d28d9;
+  --crimson: #7e22ce;
+  --crimson-solid: #6b21a8;
+  --crimson-soft: rgba(126,34,206, 0.09);
+  --crimson-border: rgba(126,34,206, 0.32);
+  --duo-grad: linear-gradient(#7e22ce, #7e22ce);
+  --glass: rgba(247,243,238, 0.8);
+  --glass-strong: rgba(247,243,238, 0.95);
+  --glass-edge: rgba(179,71,0, 0.16);
+}
+:root[data-season="halloween"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f0a14;
+  --bg-alt: #170f1f;
+  --surface: #211530;
+  --header-bg: #0f0a14;
+  --footer-bg: #08050c;
+  --text: #efe6f5;
+  --heading: #ffffff;
+  --muted: #b5a6c4;
+  --faint: #9f90b0;
+  --border: #2c1d3d;
+  --border-strong: #44305c;
+  --brand: #fb923c;
+  --brand-solid: #c2410c;
+  --brand-hover: #9a3412;
+  --brand-soft: rgba(251,146,60, 0.12);
+  --brand-border: rgba(251,146,60, 0.34);
+  --brand-grad: linear-gradient(#c2410c, #c2410c);
+  --brand-grad-hover: linear-gradient(#9a3412, #9a3412);
+  --brand-glow: 234 88 12;
+  --accent: #a78bfa;
+  --crimson: #c084fc;
+  --crimson-solid: #7e22ce;
+  --crimson-soft: rgba(192,132,252, 0.16);
+  --crimson-border: rgba(192,132,252, 0.38);
+  --duo-grad: linear-gradient(#7e22ce, #7e22ce);
+  --glass: rgba(33,21,48, 0.9);
+  --glass-strong: rgba(33,21,48, 0.98);
+  --glass-edge: rgba(251,146,60, 0.16);
+  --on-tone: #0f0a14;
+}
+:root[data-season="halloween"] .tone-blue { --tone: 194 65 12; }
+:root[data-season="halloween"] .tone-indigo { --tone: 107 33 168; }
+:root[data-season="halloween"] .tone-purple { --tone: 126 34 206; }
+:root[data-season="halloween"] .tone-cyan { --tone: 71 85 105; }
+:root[data-season="halloween"] .tone-teal { --tone: 21 128 61; }
+:root[data-season="halloween"][data-theme="dark"] .tone-blue { --tone: 251 146 60; }
+:root[data-season="halloween"][data-theme="dark"] .tone-indigo { --tone: 192 132 252; }
+:root[data-season="halloween"][data-theme="dark"] .tone-purple { --tone: 167 139 250; }
+:root[data-season="halloween"][data-theme="dark"] .tone-cyan { --tone: 148 163 184; }
+:root[data-season="halloween"][data-theme="dark"] .tone-teal { --tone: 163 230 53; }
+
+/* ---- Back to School (Aug 15 – Sep 15) ---- */
+:root[data-season="backtoschool"] {
+  --bg: #f4f1e6;
+  --bg-alt: #e9e5d3;
+  --surface: #fbfaf3;
+  --header-bg: #f4f1e6;
+  --footer-bg: #dcd6bd;
+  --text: #26323f;
+  --heading: #101a24;
+  --muted: #45525f;
+  --faint: #566471;
+  --border: #d8d2b8;
+  --border-strong: #c0b998;
+  --brand: #1e40af;
+  --brand-solid: #1d4ed8;
+  --brand-hover: #1e3a8a;
+  --brand-soft: rgba(30,64,175, 0.09);
+  --brand-border: rgba(30,64,175, 0.32);
+  --brand-grad: linear-gradient(#1d4ed8, #1d4ed8);
+  --brand-grad-hover: linear-gradient(#1e3a8a, #1e3a8a);
+  --brand-glow: 29 78 216;
+  --accent: #b45309;
+  --crimson: #dc2626;
+  --crimson-solid: #b91c1c;
+  --crimson-soft: rgba(220,38,38, 0.09);
+  --crimson-border: rgba(220,38,38, 0.32);
+  --duo-grad: linear-gradient(#dc2626, #dc2626);
+  --glass: rgba(251,250,243, 0.8);
+  --glass-strong: rgba(251,250,243, 0.95);
+  --glass-edge: rgba(30,64,175, 0.16);
+}
+:root[data-season="backtoschool"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1d1c;
+  --bg-alt: #152827;
+  --surface: #1c3331;
+  --header-bg: #0f1d1c;
+  --footer-bg: #0a1413;
+  --text: #e6efee;
+  --heading: #f8fffe;
+  --muted: #a3bab8;
+  --faint: #8fa8a6;
+  --border: #264240;
+  --border-strong: #3a615e;
+  --brand: #93c5fd;
+  --brand-solid: #2563eb;
+  --brand-hover: #1d4ed8;
+  --brand-soft: rgba(147,197,253, 0.12);
+  --brand-border: rgba(147,197,253, 0.34);
+  --brand-grad: linear-gradient(#2563eb, #2563eb);
+  --brand-grad-hover: linear-gradient(#1d4ed8, #1d4ed8);
+  --brand-glow: 37 99 235;
+  --accent: #fcd34d;
+  --crimson: #fca5a5;
+  --crimson-solid: #dc2626;
+  --crimson-soft: rgba(252,165,165, 0.16);
+  --crimson-border: rgba(252,165,165, 0.38);
+  --duo-grad: linear-gradient(#dc2626, #dc2626);
+  --glass: rgba(28,51,49, 0.9);
+  --glass-strong: rgba(28,51,49, 0.98);
+  --glass-edge: rgba(147,197,253, 0.16);
+  --on-tone: #0f1d1c;
+}
+:root[data-season="backtoschool"] .tone-blue { --tone: 29 78 216; }
+:root[data-season="backtoschool"] .tone-indigo { --tone: 185 28 28; }
+:root[data-season="backtoschool"] .tone-purple { --tone: 180 83 9; }
+:root[data-season="backtoschool"] .tone-cyan { --tone: 3 105 161; }
+:root[data-season="backtoschool"] .tone-teal { --tone: 21 128 61; }
+:root[data-season="backtoschool"][data-theme="dark"] .tone-blue { --tone: 147 197 253; }
+:root[data-season="backtoschool"][data-theme="dark"] .tone-indigo { --tone: 252 165 165; }
+:root[data-season="backtoschool"][data-theme="dark"] .tone-purple { --tone: 252 211 77; }
+:root[data-season="backtoschool"][data-theme="dark"] .tone-cyan { --tone: 125 211 252; }
+:root[data-season="backtoschool"][data-theme="dark"] .tone-teal { --tone: 134 239 172; }
+
+/* ---- May Day / Labour Day (May 1) ---- */
+:root[data-season="mayday"] {
+  --bg: #f4eeee;
+  --bg-alt: #ebe0e0;
+  --surface: #fbf7f7;
+  --header-bg: #f4eeee;
+  --footer-bg: #e0cfcf;
+  --text: #33262a;
+  --heading: #1c1114;
+  --muted: #54434a;
+  --faint: #65545b;
+  --border: #dccdcf;
+  --border-strong: #c4b0b3;
+  --brand: #b91c1c;
+  --brand-solid: #b91c1c;
+  --brand-hover: #991b1b;
+  --brand-soft: rgba(185,28,28, 0.09);
+  --brand-border: rgba(185,28,28, 0.32);
+  --brand-grad: linear-gradient(#b91c1c, #b91c1c);
+  --brand-grad-hover: linear-gradient(#991b1b, #991b1b);
+  --brand-glow: 185 28 28;
+  --accent: #15803d;
+  --crimson: #b45309;
+  --crimson-solid: #92400e;
+  --crimson-soft: rgba(180,83,9, 0.09);
+  --crimson-border: rgba(180,83,9, 0.32);
+  --duo-grad: linear-gradient(#b45309, #b45309);
+  --glass: rgba(251,247,247, 0.8);
+  --glass-strong: rgba(251,247,247, 0.95);
+  --glass-edge: rgba(185,28,28, 0.16);
+}
+:root[data-season="mayday"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a0d0f;
+  --bg-alt: #241215;
+  --surface: #2f1a1e;
+  --header-bg: #1a0d0f;
+  --footer-bg: #110809;
+  --text: #f5e8ea;
+  --heading: #fff7f8;
+  --muted: #c4a9ae;
+  --faint: #ae9298;
+  --border: #3d2327;
+  --border-strong: #5a3a40;
+  --brand: #fca5a5;
+  --brand-solid: #b91c1c;
+  --brand-hover: #991b1b;
+  --brand-soft: rgba(252,165,165, 0.12);
+  --brand-border: rgba(252,165,165, 0.34);
+  --brand-grad: linear-gradient(#b91c1c, #b91c1c);
+  --brand-grad-hover: linear-gradient(#991b1b, #991b1b);
+  --brand-glow: 220 38 38;
+  --accent: #4ade80;
+  --crimson: #fbbf24;
+  --crimson-solid: #b45309;
+  --crimson-soft: rgba(251,191,36, 0.16);
+  --crimson-border: rgba(251,191,36, 0.38);
+  --duo-grad: linear-gradient(#b45309, #b45309);
+  --glass: rgba(47,26,30, 0.9);
+  --glass-strong: rgba(47,26,30, 0.98);
+  --glass-edge: rgba(252,165,165, 0.16);
+  --on-tone: #1a0d0f;
+}
+:root[data-season="mayday"] .tone-blue { --tone: 185 28 28; }
+:root[data-season="mayday"] .tone-indigo { --tone: 146 64 14; }
+:root[data-season="mayday"] .tone-purple { --tone: 159 18 57; }
+:root[data-season="mayday"] .tone-cyan { --tone: 21 128 61; }
+:root[data-season="mayday"] .tone-teal { --tone: 21 128 61; }
+:root[data-season="mayday"][data-theme="dark"] .tone-blue { --tone: 252 165 165; }
+:root[data-season="mayday"][data-theme="dark"] .tone-indigo { --tone: 251 191 36; }
+:root[data-season="mayday"][data-theme="dark"] .tone-purple { --tone: 251 113 133; }
+:root[data-season="mayday"][data-theme="dark"] .tone-cyan { --tone: 74 222 128; }
+:root[data-season="mayday"][data-theme="dark"] .tone-teal { --tone: 74 222 128; }
+
+/* =====================================================================
+   2. HEADER GARLANDS  (decorative, never block clicks)
+   ===================================================================== */
+:root[data-season] .site-header::before,
+:root[data-season] .site-header::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+/* Lights (Christmas, Halloween): two layers that twinkle in turns */
+:root[data-season="christmas"] .site-header::before,
+:root[data-season="christmas"] .site-header::after,
+:root[data-season="halloween"] .site-header::before,
+:root[data-season="halloween"] .site-header::after {
+  height: 20px;
+  background-repeat: repeat-x;
+  background-size: 96px 20px;
+}
+:root[data-season="christmas"] .site-header::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='20' viewBox='0 0 96 20'%3E%3Cpath d='M0 2Q24 18 48 2Q72 18 96 2' fill='none' stroke='%23244a35' stroke-width='1.2'/%3E%3Ccircle cx='12' cy='12' r='3.4' fill='%23fbbf24'/%3E%3Ccircle cx='36' cy='12' r='3.4' fill='%2322c55e'/%3E%3Ccircle cx='60' cy='12' r='3.4' fill='%23fbbf24'/%3E%3Ccircle cx='84' cy='12' r='3.4' fill='%2322c55e'/%3E%3C/svg%3E"); animation: season-twinkle-a 2.4s ease-in-out infinite; }
+:root[data-season="christmas"] .site-header::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='20' viewBox='0 0 96 20'%3E%3Cpath d='M0 2Q24 18 48 2Q72 18 96 2' fill='none' stroke='%23244a35' stroke-width='1.2'/%3E%3Ccircle cx='24' cy='14' r='3.6' fill='%23ef4444'/%3E%3Ccircle cx='72' cy='14' r='3.6' fill='%23ef4444'/%3E%3Ccircle cx='48' cy='5' r='3' fill='%23f8fafc'/%3E%3C/svg%3E"); animation: season-twinkle-b 2.4s ease-in-out infinite; }
+:root[data-season="halloween"] .site-header::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='20' viewBox='0 0 96 20'%3E%3Cpath d='M0 2Q24 18 48 2Q72 18 96 2' fill='none' stroke='%233b2a4d' stroke-width='1.2'/%3E%3Ccircle cx='12' cy='12' r='3.4' fill='%23f97316'/%3E%3Ccircle cx='36' cy='12' r='3.4' fill='%23f97316'/%3E%3Ccircle cx='60' cy='12' r='3.4' fill='%23f97316'/%3E%3Ccircle cx='84' cy='12' r='3.4' fill='%23f97316'/%3E%3C/svg%3E"); animation: season-twinkle-a 3s ease-in-out infinite; }
+:root[data-season="halloween"] .site-header::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='20' viewBox='0 0 96 20'%3E%3Cpath d='M0 2Q24 18 48 2Q72 18 96 2' fill='none' stroke='%233b2a4d' stroke-width='1.2'/%3E%3Ccircle cx='24' cy='14' r='3.6' fill='%23a855f7'/%3E%3Ccircle cx='72' cy='14' r='3.6' fill='%23a855f7'/%3E%3Ccircle cx='48' cy='5' r='3' fill='%2384cc16'/%3E%3C/svg%3E"); animation: season-twinkle-b 3s ease-in-out infinite; }
+
+/* Pastel bunting (Easter) */
+:root[data-season="easter"] .site-header::after {
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='20' viewBox='0 0 96 20'%3E%3Cpath d='M0 2H96' stroke='%238b7bb0' stroke-width='1.2'/%3E%3Cpath d='M3 2L21 2L12 17Z' fill='%23f9a8d4'/%3E%3Cpath d='M27 2L45 2L36 17Z' fill='%2386efac'/%3E%3Cpath d='M51 2L69 2L60 17Z' fill='%23fde047'/%3E%3Cpath d='M75 2L93 2L84 17Z' fill='%23c4b5fd'/%3E%3C/svg%3E") repeat-x 0 0 / 96px 20px;
+}
+
+/* Crayon stripe (Back to School) */
+:root[data-season="backtoschool"] .site-header::after {
+  height: 6px;
+  background: repeating-linear-gradient(90deg, #facc15 0 28px, #2563eb 28px 56px, #dc2626 56px 84px, #16a34a 84px 112px);
+}
+
+/* Red band (May Day) */
+:root[data-season="mayday"] .site-header::after {
+  height: 5px;
+  background: linear-gradient(90deg, #991b1b, #dc2626 50%, #991b1b);
+}
+
+@keyframes season-twinkle-a { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+@keyframes season-twinkle-b { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+/* Open menus stay above the garland */
+:root[data-season] .dropdown-panel,
+:root[data-season] .mobile-menu { z-index: 101; }
+
+/* =====================================================================
+   3. SANTA HAT (Christmas only)
+   Drawn on the .brand link because .brand-mark already uses ::after.
+   ===================================================================== */
+:root[data-season="christmas"] .site-header .brand { position: relative; }
+:root[data-season="christmas"] .site-header .brand::after {
+  content: "";
+  position: absolute;
+  top: -0.5rem;
+  left: 1.35rem;
+  width: 1.6rem;
+  height: 1.3rem;
+  transform: rotate(16deg);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath d='M4 26C6 12 15 4 29 5C27 12 31 19 37 23L37 27Z' fill='%23dc2626'/%3E%3Crect x='1' y='23' width='38' height='8' rx='4' fill='%23ffffff'/%3E%3Ccircle cx='31' cy='6' r='4.6' fill='%23ffffff'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+  pointer-events: none;
+}
+
+/* =====================================================================
+   4. PARTICLES, HEADER BUTTON, FOOTER GREETING
+   ===================================================================== */
+.season-fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.season-toggle { font-size: 1.15rem; line-height: 1; }
+.season-toggle[hidden] { display: none; }
+.season-toggle[aria-pressed="false"] { filter: grayscale(1); opacity: 0.75; }
+
+.season-greeting {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-season] .site-header::before,
+  :root[data-season] .site-header::after { animation: none; }
+}
+@media print {
+  .season-fx { display: none; }
+  :root[data-season] .site-header::before,
+  :root[data-season] .site-header::after { display: none; }
+}

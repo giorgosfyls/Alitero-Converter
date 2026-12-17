@@ -1,21 +1,44 @@
-MIT License
+Alitero — Source-Available License (All Rights Reserved)
 
-Copyright (c) 2026 YOUR NAME
+Copyright (c) 2026 Giorgos Fylakouris.
+All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. WHAT IS COVERED
+   This license covers the original Alitero source code, design, text and
+   assets in this repository (the "Work"). It does NOT cover the third-party
+   components listed in section 5, which keep their own licenses.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. WHAT YOU MAY DO
+   You may view and read the Work, and run it locally on your own computer,
+   for the sole purpose of evaluating it (for example, as part of reviewing
+   the author's portfolio). Viewing and forking on GitHub is allowed only as
+   far as GitHub's Terms of Service require.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. WHAT YOU MAY NOT DO without prior written permission from the author
+   - copy, reproduce, or reuse any part of the Work in another project;
+   - modify the Work or create derivative works;
+   - distribute, publish, sublicense, sell, rent or lend the Work;
+   - host the Work, or a copy of it, as a public or commercial website;
+   - use the Work, the name "Alitero", or its logo for any commercial purpose;
+   - remove or alter any copyright notice.
+
+4. NO WARRANTY
+   The Work is provided "as is", without warranty of any kind, express or
+   implied, including but not limited to merchantability, fitness for a
+   particular purpose and non-infringement. The author is not liable for any
+   claim, damages or other liability arising from the use of the Work.
+
+5. THIRD-PARTY COMPONENTS
+   These files keep their own licenses, which are not changed by this one:
+   - pdf-lib (MIT)               assets/js/lib/vendor/pdf-lib.min.js
+   - qrcode-generator (MIT)      assets/js/lib/vendor/qrcode-generator.js
+   - fflate (MIT)                assets/js/lib/vendor/fflate.js
+   - ffmpeg.wasm (MIT wrapper; the FFmpeg core is built with GPL components)
+                                 assets/js/lib/vendor/ffmpeg/
+     See assets/js/lib/vendor/ffmpeg/LICENSE-NOTE.txt. If you redistribute the
+     FFmpeg core, the GPL terms apply to it.
+   - Roboto Flex font (SIL Open Font License)   assets/fonts/
+
+6. PERMISSION
+   To ask for permission to use the Work, contact the author:
+   Giorgos Fylakouris.

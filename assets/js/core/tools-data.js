@@ -101,8 +101,8 @@
 
     /* ===== AUDIO & VIDEO ===== */
     {
-      id: 'mp4-to-mp3', category: 'media', status: 'soon',
-      title: 'MP4 to MP3', tagline: 'Extract audio in HD',
+      id: 'mp4-to-mp3', category: 'media', status: 'live', url: 'audio-converter.html',
+      title: 'MP4 to MP3', tagline: 'Video or audio to MP3',
       description: 'Extract the audio from any MP4, MOV or AVI video as a high-quality MP3 file.',
       formats: 'MP4, MOV, AVI', icon: 'music', tone: 'amber', badge: 'MEDIA',
       keywords: 'mp4 mp3 audio extract video sound'

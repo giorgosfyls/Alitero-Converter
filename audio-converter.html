@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio &amp; Video to MP3 Converter — Free, Private | Alitero</title>
+  <meta name="description" content="Convert MP4, MOV, WAV, M4A, OGG, FLAC and WebM files, or a direct media link, to MP3 right in your browser. Nothing is uploaded.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alitero">
+  <meta property="og:title" content="Audio &amp; Video to MP3 Converter | Alitero">
+  <meta property="og:description" content="Convert video and audio files to MP3 in your browser. Free, fast, and private.">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Audio &amp; Video to MP3 Converter | Alitero">
+  <meta name="twitter:description" content="Convert video and audio files to MP3 in your browser. Free, fast, and private.">
+  <meta name="twitter:image" content="assets/img/og-image.png">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#1e40af">
+
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <script src="assets/js/core/theme-init.js"></script>
+  <script src="assets/js/core/themeManager.js"></script>   <!-- seasonal themes (date-driven) -->
+
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/tool.css">
+  <link rel="stylesheet" href="assets/css/audio-converter.css">   <!-- this tool: link box, quality, result -->
+  <link rel="stylesheet" href="assets/css/themes.css">      <!-- seasonal colours: keep LAST -->
+</head>
+<body data-page="tool" data-tool="mp4-to-mp3">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main" class="tool-page">
+    <div class="container tool-container">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html"><span data-icon="home"></span> Home</a>
+        <span class="breadcrumb-sep" data-icon="chevron-right"></span>
+        <a href="index.html?category=media#tools">Audio &amp; Video</a>
+        <span class="breadcrumb-sep" data-icon="chevron-right"></span>
+        <span class="breadcrumb-current" aria-current="page">MP3 Converter</span>
+      </nav>
+
+      <header class="tool-hero">
+        <div class="tool-hero-icon tone-amber" data-icon="music"></div>
+        <h1 class="tool-hero-title">Audio &amp; Video to MP3</h1>
+        <p class="tool-hero-lead">
+          Turn a video or audio file, or a direct media link, into an MP3. It all happens in your browser.
+        </p>
+      </header>
+
+      <div class="notice" id="notice" role="alert" hidden></div>
+
+      <section class="workspace" id="workspace" aria-label="MP3 converter workspace">
+
+        <!-- Stage 1: choose a source -->
+        <div id="stage-upload">
+          <div class="dropzone" id="drop-zone" tabindex="0" role="button"
+               aria-label="Add a file: drag and drop, or press Enter to choose one">
+            <span class="dropzone-icon" data-icon="upload-cloud"></span>
+            <p class="dropzone-title">Drag your audio or video file here</p>
+            <p class="dropzone-sub">or choose it from your device</p>
+            <button type="button" class="btn btn-primary btn-lg" id="choose-files">
+              <span data-icon="folder-open"></span> Choose a file
+            </button>
+            <p class="dropzone-hint">MP4, MOV, WebM, WAV, M4A, AAC, OGG, FLAC, MP3 &nbsp;|&nbsp; up to 1 GB</p>
+          </div>
+
+          <div class="or-divider"><span>or paste a link</span></div>
+
+          <form class="link-box" id="link-form" novalidate>
+            <label class="field-label" for="link-input">Direct link to a media file</label>
+            <div class="link-row">
+              <input class="text-input" type="url" id="link-input" placeholder="https://example.com/video.mp4"
+                     autocomplete="off" spellcheck="false" inputmode="url">
+              <button type="submit" class="btn btn-primary" id="link-button">
+                <span data-icon="arrow-right"></span> Use link
+              </button>
+            </div>
+            <p class="field-hint">
+              Works when the server allows downloads from other sites (CORS). YouTube links can't be
+              converted here; download your own file and upload it instead.
+            </p>
+          </form>
+        </div>
+
+        <input type="file" id="file-input" accept="audio/*,video/*,.mp4,.mov,.mp3,.webm,.wav,.m4a,.aac,.ogg,.flac" hidden>
+
+        <!-- Stage 2: source chosen -->
+        <div id="stage-ready" hidden>
+          <div class="list-head">
+            <h2 class="section-title">Your source</h2>
+            <div class="list-head-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="clear-all"><span data-icon="trash"></span> Choose another</button>
+            </div>
+          </div>
+
+          <ul class="file-list" id="file-list"></ul>
+
+          <div class="settings" id="settings">
+            <h2 class="section-title">MP3 quality</h2>
+            <div class="field">
+              <span class="field-label" id="quality-label">Bitrate</span>
+              <div class="format-group quality-group" id="quality-group" role="radiogroup" aria-labelledby="quality-label"></div>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <p class="progress-text" id="progress-text" aria-live="polite"></p>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn btn-primary btn-lg" id="convert-button" disabled>
+              <span data-icon="music"></span> <span class="btn-label">Convert to MP3</span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-lg" id="cancel-button" hidden>
+              <span data-icon="x"></span> Cancel
+            </button>
+          </div>
+
+          <div class="results-bar" id="results-bar" hidden>
+            <span class="results-icon" data-icon="check"></span>
+            <div class="results-summary" id="results-summary"></div>
+            <button type="button" class="btn btn-success" id="download-button">
+              <span data-icon="download"></span> Download MP3
+            </button>
+          </div>
+          <audio class="preview-player" id="preview" controls hidden></audio>
+        </div>
+      </section>
+
+      <p class="privacy-note"><span data-icon="shield"></span> Your media is converted inside your browser. Nothing is uploaded to a server.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/tools-data.js"></script>
+  <script src="assets/js/core/icons.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/core/theme.js"></script>
+  <script src="assets/js/core/nav.js"></script>
+  <script src="assets/js/core/search-modal.js"></script>
+
+  <!-- Audio engine (order matters) -->
+  <script src="assets/js/audio/config.js"></script>
+  <script src="assets/js/audio/validator.js"></script>
+  <script src="assets/js/audio/youtube.js"></script>
+  <script src="assets/js/audio/metadata.js"></script>
+  <script src="assets/js/audio/downloader.js"></script>
+  <script src="assets/js/audio/media-url.js"></script>
+  <script src="assets/js/audio/file-upload.js"></script>
+  <script src="assets/js/audio/converter.js"></script>
+  <script src="assets/js/audio/dropzone.js"></script>
+  <script src="assets/js/pages/audio-converter-page.js"></script>
+</body>
+</html>

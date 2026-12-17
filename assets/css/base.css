@@ -19,38 +19,38 @@
   --font: 'Roboto Flex', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
   /* Surfaces: a very light sky-blue tint instead of plain grey */
-  --bg: #e7eaef;              /* page background */
-  --bg-alt: #dce1e8;          /* subtle panels, hover backgrounds */
-  --surface: #f3f5f8;         /* cards, header, dropdowns */
-  --header-bg: rgba(231,234,239,0.9);
+  --bg: #eeebe6;              /* page background */
+  --bg-alt: #e3dfd8;          /* subtle panels, hover backgrounds */
+  --surface: #f7f5f1;         /* cards, header, dropdowns */
+  --header-bg: rgba(238,235,230, 0.9);
 
   /* Text */
-  --text: #283140;            /* normal text */
-  --heading: #0d141f;         /* titles */
-  --muted: #465164;           /* secondary text */
-  --faint: #586377;           /* hints, placeholders (4.5:1 on white) */
+  --text: #2a2f3a;            /* normal text */
+  --heading: #11141d;         /* titles */
+  --muted: #4c5260;           /* secondary text */
+  --faint: #5f6573;           /* hints, placeholders (4.5:1 on white) */
 
   /* Lines */
-  --border: #ccd3dd;
-  --border-strong: #b3bdcb;
+  --border: #d6d0c6;
+  --border-strong: #bdb6a9;
 
   /* Brand: translucent "glass" blue */
-  --brand: #1b46b8;           /* text and icons in the brand colour */
-  --brand-solid: #1f4cc2;     /* button backgrounds */
-  --brand-hover: #173b9a;
-  --brand-soft: rgba(27, 70, 184, 0.09);      /* light tinted backgrounds */
-  --brand-border: rgba(27, 70, 184, 0.30);
+  --brand: #1d3f9e;           /* text and icons in the brand colour */
+  --brand-solid: #1e40af;     /* button backgrounds */
+  --brand-hover: #1e3a8a;
+  --brand-soft: rgba(29,63,158, 0.09);      /* light tinted backgrounds */
+  --brand-border: rgba(29,63,158, 0.3);
   --on-brand: #ffffff;        /* text on top of --brand-solid */
-  --brand-grad: linear-gradient(#1f4cc2, #1f4cc2);
-  --brand-grad-hover: linear-gradient(#173b9a, #173b9a);
-  --brand-glow: 27 70 184;   /* RGB of the glow behind brand buttons */
-  --accent: #0e9aa7;          /* teal accent (2026 "transformative teal") */
+  --brand-grad: linear-gradient(#1e40af, #1e40af);
+  --brand-grad-hover: linear-gradient(#1e3a8a, #1e3a8a);
+  --brand-glow: 30 64 175;   /* RGB of the glow behind brand buttons */
+  --accent: #0e7490;          /* teal accent (2026 "transformative teal") */
   /* Deep crimson partner colour (2026 "divine damson" burgundy family) */
-  --crimson: #be123c;
-  --crimson-solid: #9f1239;
-  --crimson-soft: rgba(190, 18, 60, 0.09);
-  --crimson-border: rgba(190, 18, 60, 0.30);
-  --duo-grad: linear-gradient(#be123c, #be123c);   /* blue -> deep crimson */
+  --crimson: #ad4326;
+  --crimson-solid: #923a21;
+  --crimson-soft: rgba(185,74,43, 0.09);
+  --crimson-border: rgba(185,74,43, 0.3);
+  --duo-grad: linear-gradient(#923a21, #923a21);   /* blue -> deep crimson */
 
   /* Status colours */
   --success: #059669;
@@ -70,16 +70,16 @@
   --shadow-lg: 0 24px 60px -20px rgba(15, 23, 42, 0.3);
 
   /* Glass: translucent surfaces that let the page glow show through */
-  --glass: rgba(243, 245, 248, 0.8);
-  --glass-strong: rgba(243, 245, 248, 0.95);
+  --glass: rgba(247,245,241, 0.8);
+  --glass-strong: rgba(247,245,241, 0.95);
   --glass-border: rgba(255, 255, 255, 0.6);
-  --glass-edge: rgba(27, 70, 184, 0.14);
+  --glass-edge: rgba(29,63,158, 0.16);
   --glass-blur: blur(16px) saturate(160%);
   /* Soft blue light behind the whole page (what the glass blurs) */
   --page-glow: none;   /* no background lights: flat, calm page */
 
   --header-h: 3.75rem;
-  --footer-bg: #c9d0db;       /* darker band for the footer */
+  --footer-bg: #d3cdc2;       /* darker band for the footer */
   --on-tone: #ffffff;         /* icon colour on a filled tone box */
 }
 
@@ -91,34 +91,34 @@
   color-scheme: dark;         /* dark scrollbars and native form controls */
 
   /* Deep midnight blue */
-  --bg: #0b1120;
-  --bg-alt: #111827;
-  --surface: #1a2332;
-  --header-bg: rgba(11, 17, 32, 0.92);
-  --footer-bg: #070b15;
+  --bg: #0f1020;
+  --bg-alt: #151731;
+  --surface: #1e2040;
+  --header-bg: rgba(15,16,32, 0.92);
+  --footer-bg: #0a0b17;
 
-  --text: #e2e8f0;
-  --heading: #f8fafc;
-  --muted: #94a3b8;
-  --faint: #8391a7;
+  --text: #e5e7f5;
+  --heading: #ffffff;
+  --muted: #a5a9c9;
+  --faint: #8e93b4;
 
-  --border: #1e293b;
-  --border-strong: #334155;
+  --border: #2a2d54;
+  --border-strong: #3f4380;
 
-  --brand: #60a5fa;
-  --brand-solid: #3b82f6;
-  --brand-hover: #2563eb;
-  --brand-soft: rgba(96, 165, 250, 0.13);
-  --brand-border: rgba(96, 165, 250, 0.34);
-  --brand-grad: linear-gradient(#3b82f6, #3b82f6);
-  --brand-grad-hover: linear-gradient(#2563eb, #2563eb);
-  --brand-glow: 59 130 246;
-  --accent: #2dd4bf;
-  --crimson: #fb7185;
-  --crimson-solid: #e11d48;
-  --crimson-soft: rgba(225, 29, 72, 0.16);
-  --crimson-border: rgba(251, 113, 133, 0.38);
-  --duo-grad: linear-gradient(#e11d48, #e11d48);
+  --brand: #a5b4fc;
+  --brand-solid: #4f46e5;
+  --brand-hover: #4338ca;
+  --brand-soft: rgba(165,180,252, 0.12);
+  --brand-border: rgba(165,180,252, 0.34);
+  --brand-grad: linear-gradient(#4f46e5, #4f46e5);
+  --brand-grad-hover: linear-gradient(#4338ca, #4338ca);
+  --brand-glow: 79 70 229;
+  --accent: #67e8f9;
+  --crimson: #fb8f85;
+  --crimson-solid: #dc4a3f;
+  --crimson-soft: rgba(220,74,63, 0.16);
+  --crimson-border: rgba(220,74,63, 0.38);
+  --duo-grad: linear-gradient(#dc4a3f, #dc4a3f);
 
   --success: #34d399;
   --success-hover: #10b981;
@@ -131,12 +131,12 @@
   --shadow: 0 12px 34px -12px rgba(0, 0, 0, 0.7);
   --shadow-lg: 0 28px 64px -20px rgba(0, 0, 0, 0.85);
 
-  --on-tone: #0b1120;
+  --on-tone: #0f1020;
 
-  --glass: rgba(26, 35, 50, 0.9);
-  --glass-strong: rgba(26, 35, 50, 0.98);
+  --glass: rgba(30,32,64, 0.9);
+  --glass-strong: rgba(30,32,64, 0.98);
   --glass-border: rgba(255, 255, 255, 0.06);
-  --glass-edge: rgba(148, 163, 184, 0.14);
+  --glass-edge: rgba(165,180,252, 0.16);
   --glass-blur: none;
   --page-glow: none;
 }

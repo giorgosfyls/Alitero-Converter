@@ -5,7 +5,7 @@ Pick a tool, drop in your files, get the result. Nothing is uploaded, nothing is
 
 ![Home page, light theme](docs/screenshots/home-light.png)
 
-> **Status:** in active development. The site is not deployed to its own domain yet. The **Image Converter**, **Merge PDF**, **Split PDF**, **QR Code Generator** and **ZIP Creator & Extractor** are fully working today; the other tools are listed in the hub as "coming soon".
+> **Status:** in active development. The site is not deployed to its own domain yet. The **Image Converter**, **Merge PDF**, **Split PDF**, **QR Code Generator**, **ZIP Creator & Extractor** and **MP4 / Audio to MP3** are fully working today; the other tools are listed in the hub as "coming soon".
 
 ---
 
@@ -17,23 +17,31 @@ Pick a tool, drop in your files, get the result. Nothing is uploaded, nothing is
 - **Zero dependencies, zero build step**: plain HTML, CSS and vanilla JavaScript. Open `index.html` and it works, even from `file://`.
 - **Data-driven**: add one object to a registry and the new tool appears in the menus, the grid, the search and the footer automatically.
 - **Light and dark theme** with no flash on load, remembered between visits.
-- **Modern look**: violet-to-blue aurora palette, animated tool cards with a sliding call-to-action button, large readable Roboto Flex type that scales up on big screens, a custom logo and a full favicon set (SVG, ICO, Apple touch icon, web manifest).
-- **Responsive and accessible**: tested from 320 px phones to 2560 px monitors (no horizontal scroll, 40 px tap targets, 1/2/3-column tool grid, search that grows with the screen), dropdown navigation on desktop, hamburger menu on mobile, keyboard-friendly search (`Ctrl/⌘ + K`), skip link, ARIA labels.
+- **Flat, calm design**: a warm grey-and-sapphire light theme and a deep indigo dark theme, with a deep terracotta/coral partner colour. No gradients and no glow. Roboto Flex type that scales up on big screens, a custom logo and a full favicon set (SVG, ICO, Apple touch icon, web manifest).
+- **Seasonal themes that switch themselves**: Christmas (with falling snow), Easter, Halloween, Back to School and May Day change the colours, decorations and footer greeting by date, with no refresh and no server. See [Seasonal themes](#seasonal-themes).
+- **Audio in the browser**: MP4, MOV, WAV, M4A, OGG, FLAC and WebM files, or a direct media link, become MP3 with FFmpeg compiled to WebAssembly.
+- **Responsive and accessible**: tested from 320 px phones to 2560 px monitors (no horizontal scroll, 40 px tap targets, 1/2/4-column tool grid, search that grows with the screen), dropdown navigation on desktop, hamburger menu on mobile, keyboard-friendly search (`Ctrl/⌘ + K`), skip link, ARIA labels.
 - **Fully commented code** with every concern in its own file.
 
 ## Screenshots
 
+**Seasonal themes** (left to right, top to bottom: Christmas, Easter, Halloween, Back to School, May Day, and the default theme):
+
+![All seasonal themes and the default theme](docs/screenshots/themes.png)
+
 | Image Converter | Dark theme |
 | :---: | :---: |
-| ![Image converter with finished conversions](docs/screenshots/converter.png) | ![Home page, dark theme](docs/screenshots/home-dark.png) |
+| ![Image converter](docs/screenshots/converter.png) | ![Home page, dark theme](docs/screenshots/home-dark.png) |
 
 | Split PDF | QR Code Generator |
 | :---: | :---: |
-| ![Split PDF results](docs/screenshots/pdf-split.png) | ![QR code generator](docs/screenshots/qr-generator.png) |
+| ![Split PDF](docs/screenshots/pdf-split.png) | ![QR code generator](docs/screenshots/qr-generator.png) |
 
-| Merge PDF | Mobile menu |
+| Merge PDF | Audio & Video to MP3 |
 | :---: | :---: |
-| ![Merge PDF with three files](docs/screenshots/pdf-merge.png) | <img src="docs/screenshots/mobile-menu.png" alt="Mobile navigation menu" width="300"> |
+| ![Merge PDF](docs/screenshots/pdf-merge.png) | ![MP3 converter](docs/screenshots/audio-converter.png) |
+
+<img src="docs/screenshots/mobile-menu.png" alt="Mobile navigation menu" width="300">
 
 ## Merge PDF
 
@@ -71,6 +79,62 @@ One page, two modes. **Create:** add files, pick a whole folder (or drag one in)
 const { blob } = await Alitero.ZipTool.createZip([{ name: 'docs/a.txt', file }], { level: 6 });
 const zip = await Alitero.ZipTool.openZip(zipFile);   // zip.entries, zip.extract(name)
 ```
+
+## MP4 / Audio to MP3
+
+Turn a video or audio file into an MP3 at 128, 192, 256 or 320 kbps, entirely in the browser. The page accepts files (drag and drop or picker, up to 1 GB) and **direct links** to media files, shows progress with a cancel button, plays a preview and downloads the result. The conversion uses [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm), vendored in `assets/js/lib/vendor/ffmpeg/`, so no server is involved.
+
+- **Direct links** work when the remote server allows downloads from other sites (CORS). The page checks the link first (status, content type, real file bytes, size) and gives a plain message when it cannot be used.
+- **YouTube is not supported, on purpose.** A web page cannot extract the audio of a YouTube video: there is no official audio source, YouTube's media servers block cross-origin access, and its Terms of Service forbid downloading. The engine validates links, extracts the video ID and can read public details through the official oEmbed endpoint, but it never pretends to convert. Upload your own file instead.
+- The engine is UI-less (`assets/js/audio/`) and documented in [`docs/AUDIO-ENGINE.md`](docs/AUDIO-ENGINE.md): API, error codes, browser notes and static-hosting setup (the `.wasm` file needs the right MIME type).
+
+```js
+const result = await Alitero.Audio.convertMediaToMP3(fileOrDirectUrl, 192, {
+  onProgress: ({ percent, stage }) => {},
+  onDownloadProgress: ({ percent }) => {}
+});
+await Alitero.Audio.downloadMP3(result.blob, result.filename);
+```
+
+## Seasonal themes
+
+On the right dates the whole site changes its look by itself: colours (light and dark), a garland under the header, a small header button to turn it off, a greeting in the footer and light decorations (falling snow, petals, flying bats). It uses the visitor's **local date**, needs no refresh (it re-checks at midnight, when the tab comes back into view, and once a minute) and no server.
+
+| Theme | Dates (local time) | Decoration |
+| --- | --- | --- |
+| Christmas | 20 Dec to 5 Jan | Green and red palette, lights, Santa hat on the logo, falling snow |
+| Easter | 10 days before to 2 days after Easter Sunday | Purple pastel palette, bunting, eggs and flowers |
+| Halloween | 15 Oct to 1 Nov | Orange and violet palette, lights, flying bats |
+| Back to School | 15 Aug to 15 Sep | Blue and cream palette, crayon stripe, pencils and books |
+| May Day | 1 May | Red palette, red band, roses |
+
+If two ranges overlap, the higher priority wins (the only real overlap is Orthodox Easter and May Day, where May Day wins). Visitors can switch the theme off with the header button; the choice is remembered in `localStorage`. The decorations are canvas based, never block clicks, are skipped for visitors who ask for reduced motion, and are hidden when printing.
+
+**How it is built**
+
+| File | Role |
+| --- | --- |
+| `assets/js/core/themeManager.js` | Date rules, Easter calculation, theme resolver, header button, footer greeting, snow and other particles. Loaded in `<head>` so the colours are right before the first paint. |
+| `assets/css/themes.css` | One block of colour tokens per theme (light and dark), garlands and the Santa hat. Loaded **last** so it overrides `base.css`. |
+
+The manager only sets `<html data-season="...">`; the CSS does the rest. With no active holiday the attribute is removed and the default theme is untouched. Colours of the tool categories stay the same in every season, so tools keep their identity.
+
+**Settings** (top of `themeManager.js`):
+
+```js
+var EASTER_CALENDAR = 'western';   // 'western' or 'orthodox'
+var DECORATIONS = true;            // false = colours only, no falling snow or petals
+```
+
+**Try a theme without waiting for the date** (the choice lasts for the browser session):
+
+```
+index.html?themeDate=2026-12-25    pretend today is that date
+index.html?theme=halloween         force a theme: christmas, easter, halloween, backtoschool, mayday
+index.html?theme=off               turn seasonal themes off
+```
+
+**Add a theme:** add an object to `THEMES` in `themeManager.js` (id, priority, dates, greeting, particles) and a `:root[data-season="your-id"]` block, plus a `[data-theme="dark"]` one, to `themes.css`. The date rules are plain functions and the file can be loaded by Node, so they are easy to unit test.
 
 ## The Image Converter
 
@@ -118,6 +182,7 @@ ZIP creation (store-only, with CRC-32) is a separate, dependency-free module: `A
 | Icons | Inline SVG library (`icons.js`), no icon fonts |
 | Font | [Roboto Flex](https://github.com/googlefonts/roboto-flex) variable font, hosted in `assets/fonts/` (no Google requests) |
 | Image processing | Canvas API, `createImageBitmap` |
+| Audio conversion | [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) (vendored, WebAssembly; the core is built with GPL components, see License) |
 | PDF processing | [pdf-lib](https://pdf-lib.js.org/) (vendored, MIT) |
 | QR codes | [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (vendored, MIT) |
 | ZIP archives | [fflate](https://github.com/101arrowz/fflate) (vendored, MIT) |
@@ -127,7 +192,7 @@ ZIP creation (store-only, with CRC-32) is a separate, dependency-free module: `A
 
 No installation is required.
 
-**Option 1: open the file.** Double-click `index.html`.
+**Option 1: open the file.** Double-click `index.html` (all tools except the MP3 converter work this way).
 
 **Option 2: use any static server** (recommended for development):
 
@@ -150,6 +215,7 @@ Then visit the address printed in the terminal.
 ├── pdf-split.html           Split PDF tool page
 ├── qr-generator.html        QR Code Generator tool page
 ├── zip-tool.html            ZIP Creator & Extractor tool page
+├── audio-converter.html     MP4 / Audio to MP3 tool page
 ├── contact.html             Contact form
 ├── favicon.ico, site.webmanifest   Favicon and web app manifest
 ├── assets/
@@ -166,6 +232,8 @@ Then visit the address printed in the terminal.
 │   │   ├── pdf-split.css    Split PDF page only
 │   │   ├── qr.css           QR Code Generator page only
 │   │   ├── zip-tool.css     ZIP tool page only
+│   │   ├── audio-converter.css  MP3 converter page only
+│   │   ├── themes.css       Seasonal and holiday themes (loaded last)
 │   │   └── contact.css      Contact page only
 │   └── js/
 │       ├── core/            Shared by every page
@@ -175,6 +243,7 @@ Then visit the address printed in the terminal.
 │       │   ├── icons.js         SVG icon library
 │       │   ├── layout.js        Builds header, footer and search modal
 │       │   ├── theme.js         Light/dark toggle
+│       │   ├── themeManager.js  Automatic seasonal themes (date rules, snow, button)
 │       │   ├── nav.js           Dropdowns and mobile menu
 │       │   ├── search-modal.js  Ctrl/⌘+K search
 │       │   └── config.js        Editable settings (contact email)
@@ -184,10 +253,12 @@ Then visit the address printed in the terminal.
 │       │   ├── pdf-split.js         The PDF split engine
 │       │   ├── qr-code.js           The QR code engine
 │       │   └── zip-tool.js          The ZIP create / open engine
+│       ├── audio/               The MP3 engine (no UI): config, validator, youtube,
+│       │                        metadata, media-url, file-upload, converter, downloader, dropzone
 │       ├── lib/
 │       │   ├── zip.js               Tiny ZIP writer
 │       │   ├── pdf-open.js          Shared PDF opener (friendly errors)
-│       │   └── vendor/              Third-party libraries (MIT): pdf-lib, qrcode-generator, fflate
+│       │   └── vendor/              Third-party libraries: pdf-lib, qrcode-generator, fflate (MIT), ffmpeg/
 │       └── pages/               One script per page
 │           ├── home.js
 │           ├── image-converter-page.js
@@ -195,11 +266,12 @@ Then visit the address printed in the terminal.
 │           ├── pdf-split-page.js
 │           ├── qr-page.js
 │           ├── zip-tool-page.js
+│           ├── audio-converter-page.js
 │           └── contact-page.js
-└── docs/screenshots/        Images used in this README
+├── docs/                    AUDIO-ENGINE.md and the screenshots used in this README
 ```
 
-Script order matters (there are no ES modules, so that the site works from `file://`): `utils` → `tools-data` → `icons` → `layout` → `theme` → `nav` → `search-modal` → page script.
+Script order matters (there are no ES modules): `utils` → `tools-data` → `icons` → `layout` → `theme` → `nav` → `search-modal` → page script. In `<head>`, `theme-init.js` and `themeManager.js` come first and `themes.css` is the last stylesheet. The audio tool needs a web address (`http://` or `https://`) because the WebAssembly files cannot load from `file://`; every other page also works from `file://`.
 
 ## Adding a new tool
 
@@ -223,31 +295,30 @@ The menus, the home grid, the search results and the footer update on their own.
 
 ## Privacy
 
-Conversions happen on your device. There are no uploads, no accounts, no analytics and no cookies. The site makes no external requests at all: the font, icons and libraries are all hosted with it.
+Conversions happen on your device. There are no uploads, no accounts, no analytics and no cookies. The site makes no external requests of its own: the font, icons and libraries are all hosted with it. The only network request a tool can make is the one you ask for, when you paste a direct media link into the MP3 converter.
 
 ## Contact form
 
 The site has no backend, so the contact form validates the input and opens the visitor's own email app with a pre-filled message (`mailto:`). The destination address is set in `assets/js/core/config.js`. The page tells visitors that it will open their email app. To avoid that step (it is awkward on phones), set `formEndpoint` in the same file to a Formspree or Getform URL: the form then sends in the background and falls back to `mailto:` if the request fails. Because there is no server of our own, the form has no CAPTCHA; add server-side verification if you later move to a real form endpoint.
 
-## Architecture plan
+## Architecture
 
-The front end stays static. Image tools run in the browser, as they do today. Tools that cannot run client-side (PDF, audio and video processing and similar) will be handled by a **PHP backend** behind a small API, which the existing tool pages will call. Nothing in the current front end has to change for this: each new tool is still one registry entry, one page and one script.
+The site is **static by design**: HTML, CSS and JavaScript only, with no backend, no database and no build step, so it can be hosted anywhere (GitHub Pages, Netlify, any shared hosting). Every tool runs in the browser, using Canvas, `pdf-lib`, `fflate` or ffmpeg.wasm. A tool that cannot be done honestly in the browser (for example extracting audio from YouTube) is left out rather than faked. New tools are still one registry entry, one page and one script.
 
 ## Roadmap
 
 - [x] Tool hub with search, categories, dropdown and mobile navigation
-- [x] Light and dark theme
+- [x] Light and dark theme, with a seasonal theme system
 - [x] Image Converter (PNG, JPG, WebP, AVIF, BMP) with batch and ZIP
+- [x] Merge PDF and Split PDF (client-side)
+- [x] QR Code Generator (PNG and SVG)
+- [x] ZIP Creator & Extractor
+- [x] MP4 / Audio to MP3 (files and direct links, in the browser)
 - [x] Contact page
 - [ ] Compress and Resize Image
-- [ ] PHP backend for the server-side tools
-- [x] Merge PDF (client-side)
-- [x] Split PDF (client-side)
-- [x] QR Code Generator (PNG and SVG)
 - [ ] PDF tools: compress, PDF to Word
-- [ ] Audio and video: MP4 to MP3, video to GIF, converters
+- [ ] Audio and video: video to GIF, audio and video format converters
 - [ ] Developer tools: JSON to CSV
-- [x] ZIP Creator & Extractor
 - [ ] Archives and ebooks: RAR / 7Z support, EPUB to PDF
 - [ ] Deploy to the Alitero.org domain
 
@@ -257,4 +328,11 @@ Current versions of Chrome, Edge, Firefox and Safari. AVIF output depends on the
 
 ## License
 
-Released under the [MIT License](LICENSE).
+**Source-available, all rights reserved.** Copyright (c) 2026 Giorgos Fylakouris. You may read the code and run it locally to evaluate it. Copying, modifying, redistributing, hosting it as a website or using it commercially needs the author's written permission. See [LICENSE](LICENSE) for the full terms.
+
+Third-party libraries keep their own licences: pdf-lib, qrcode-generator and fflate are MIT, Roboto Flex is SIL OFL, and the ffmpeg.wasm core in `assets/js/lib/vendor/ffmpeg/` is built with GPL components (see `LICENSE-NOTE.txt` in that folder before redistributing it).
+
+## Credits
+
+- **Giorgos Fylakouris**: creator of Alitero (concept, design, tools and code).
+- **Giorgos Papadakis**: the seasonal theme system (`themeManager.js` and `themes.css`).
